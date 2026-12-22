@@ -3,872 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mobile-first redesign preview for Solartime USA in Dallas-Fort Worth. Non-converting staging demo prepared by Proficient Push." />
-  <meta property="og:title" content="Solartime USA — Mobile-First Redesign Preview" />
-  <meta property="og:description" content="Non-converting staging demo prepared by Proficient Push for Solartime USA (DFW)." />
-  <title>Solartime USA | DFW Solar &amp; Battery Demo (Proficient Push)</title>
-  <style>
-    :root {
-      --navy: #0b1f3a;
-      --navy-2: #12315c;
-      --accent: #0ea5e9;
-      --accent-dark: #0284c7;
-      --ink: #0f172a;
-      --muted: #475569;
-      --paper: #ffffff;
-      --surface: #f8fafc;
-      --line: #e2e8f0;
-      --warn-bg: #fef3c7;
-      --warn-ink: #92400e;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-
-    /* Demo Banner */
-    .demo-banner {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-align: center;
-      padding: 0.55rem 1rem;
-      border-bottom: 1px solid #fde68a;
-    }
-
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--navy);
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .nav-wrap {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0.75rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .brand img { height: 34px; width: auto; border-radius: 4px; }
-
-    nav {
-      display: none;
-      gap: 1.25rem;
-      align-items: center;
-      font-size: 0.92rem;
-    }
-    nav a {
-      text-decoration: none;
-      color: #f1f5f9;
-      font-weight: 500;
-    }
-    nav a:hover, nav a:focus-visible { color: #7dd3fc; }
-
-    .nav-actions {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.62rem 0.95rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      border: 0;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .btn-primary { background: var(--accent); color: #061326; }
-    .btn-primary:hover { background: #38bdf8; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-    .btn-secondary { background: #e2e8f0; color: var(--ink); }
-    .btn-secondary:hover { background: #cbd5e1; }
-
-    .phone-btn { display: none; }
-    .burger {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      background: var(--navy-2);
-      padding: 0.5rem 1rem 1rem;
-      gap: 0.25rem;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      text-decoration: none;
-      color: #f1f5f9;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-weight: 500;
-    }
-
-    @media (min-width: 520px) {
-      .phone-btn { display: inline-flex; }
-    }
-    @media (min-width: 900px) {
-      nav { display: flex; }
-      .burger, .mobile-menu { display: none !important; }
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #163a6b 100%);
-      color: #fff;
-      padding: 2.25rem 1rem 2.75rem;
-    }
-    .hero-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      gap: 1.75rem;
-    }
-    @media (min-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        align-items: start;
-      }
-    }
-    .eyebrow {
-      display: inline-block;
-      background: rgba(14, 165, 233, 0.2);
-      color: #bae6fd;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.95rem);
-      line-height: 1.12;
-      margin: 0 0 0.85rem;
-    }
-    .hero p { color: #cbd5e1; margin: 0 0 1.2rem; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-top: 1.1rem;
-    }
-    .stat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 0.7rem;
-    }
-    .stat strong { display: block; font-size: 1.1rem; color: #fff; }
-    .stat span { font-size: 0.75rem; color: #cbd5e1; }
-
-    /* Estimator Card */
-    .estimator {
-      background: #fff;
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 1.25rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
-    }
-    .estimator h2 { margin: 0 0 0.25rem; font-size: 1.22rem; }
-    .estimator .sub { font-size: 0.84rem; color: var(--muted); margin: 0 0 0.9rem; }
-    .step-bar {
-      height: 6px;
-      background: var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-    .step-fill {
-      height: 100%;
-      background: var(--accent-dark);
-      width: 25%;
-      transition: width 0.25s ease;
-    }
-    .step { display: none; }
-    .step.active { display: block; }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-    input, select {
-      width: 100%;
-      padding: 0.7rem 0.8rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-      background: #fff;
-      color: var(--ink);
-    }
-    input[type="range"] { padding: 0; border: 0; }
-    .err {
-      color: #b91c1c;
-      font-size: 0.82rem;
-      margin: -0.4rem 0 0.7rem;
-      min-height: 1.1em;
-    }
-    .step-nav {
-      display: flex;
-      gap: 0.6rem;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .preview-box {
-      background: #f1f5f9;
-      border-left: 4px solid var(--accent-dark);
-      padding: 0.85rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-
-    /* Certifications Strip */
-    .badges-bar { background: #071324; padding: 1.25rem 1rem; }
-    .badges-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 0.85rem;
-      align-items: center;
-      justify-items: center;
-    }
-    .badge-tile {
-      width: 100%;
-      min-height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
-      color: #e2e8f0;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-align: center;
-    }
-    .badge-tile img { max-height: 40px; width: auto; object-fit: contain; }
-
-    /* Sections & Cards */
-    section { padding: 2.8rem 1rem; }
-    .alt { background: var(--surface); }
-    .container { max-width: 1160px; margin: 0 auto; }
-    .sec-head { max-width: 700px; margin-bottom: 1.6rem; }
-    .sec-head h2 { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 3vw, 2.1rem); }
-    .sec-head p { margin: 0; color: var(--muted); }
-
-    .grid-3 {
-      display: grid;
-      gap: 1.1rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.2rem;
-    }
-    .card h3 { margin: 0 0 0.4rem; font-size: 1.06rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-    .team-img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 0.85rem;
-      background: #e2e8f0;
-    }
-    .team-fallback {
-      width: 100%;
-      height: 230px;
-      border-radius: 10px;
-      margin-bottom: 0.85rem;
-      background: #e2e8f0;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-    }
-
-    /* Financing Chart */
-    .legend {
-      display: flex;
-      gap: 1rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      margin-right: 0.35rem;
-    }
-
-    /* Video Box */
-    .video-wrap {
-      width: 100%;
-      border-radius: 8px;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    .video-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.5rem;
-    }
-
-    /* Locations */
-    .cities { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .city-pill {
-      background: #fff;
-      border: 1px solid var(--line);
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--ink);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 2.4rem 1rem 1.4rem;
-      font-size: 0.9rem;
-    }
-    .footer-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    }
-    footer h4 { color: #fff; margin: 0 0 0.6rem; }
-    footer ul { list-style: none; padding: 0; margin: 0; }
-    footer li { margin-bottom: 0.35rem; }
-    footer a:hover { color: #7dd3fc; }
-    .legal-bar {
-      max-width: 1160px;
-      margin: 1.6rem auto 0;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-    }
-
-    /* Modal */
-    dialog {
-      border: 0;
-      border-radius: 14px;
-      padding: 1.35rem;
-      max-width: 440px;
-      width: calc(100% - 2rem);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-    }
-    dialog::backdrop { background: rgba(2, 6, 23, 0.65); }
-  </style>
+  <meta name="description" content="Solartime USA — Engineered residential & commercial solar, Tesla Powerwall storage, and detach-and-reset roofing services across Dallas-Fort Worth." />
+  <title>Solartime USA | DFW Solar &amp; Battery Engineering</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="demo-banner">
-    DEMO PREVIEW BY PROFICIENT PUSH — Non-converting staging build (live CRM/SMS webhooks &amp; cutover routing disabled).
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span class="mono">Solartime USA — Architectural Concept by Proficient Push</span>
+      <span class="preview-pill mono">Interactive Preview</span>
+    </div>
   </div>
 
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#top">
-        <img id="brandLogo" src="./assets/solartime-logo.png" alt="Solartime USA logo" />
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/solartime-logo.png" alt="Solartime USA" onerror="this.remove()" />
         <span>SOLARTIME USA</span>
       </a>
-      <nav aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#financing">Financing</a>
-        <a href="#media">Videos</a>
-        <a href="#team">Team</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#locations">DFW Areas</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html" class="active">Overview</a>
+        <a href="./systems.html">Systems &amp; Financing</a>
+        <a href="./projects.html">Projects &amp; DFW</a>
+        <a href="./contact.html">Site Audit</a>
       </nav>
-      <div class="nav-actions">
-        <button class="btn btn-ghost phone-btn" type="button" onclick="openContact()">972-675-7725</button>
-        <button class="btn btn-primary" type="button" onclick="openContact()">Contact</button>
-        <button id="burgerBtn" class="burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()">☰</button>
+      <div class="nav-cta">
+        <span class="nav-phone mono">972-675-7725</span>
+        <a href="./contact.html" class="btn btn-primary">Request Audit</a>
+        <button id="burgerBtn" class="burger" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div id="mobileMenu" class="mobile-menu">
-      <a href="#services" onclick="toggleMenu()">Services</a>
-      <a href="#financing" onclick="toggleMenu()">Financing</a>
-      <a href="#media" onclick="toggleMenu()">Videos</a>
-      <a href="#team" onclick="toggleMenu()">Team</a>
-      <a href="#reviews" onclick="toggleMenu()">Reviews</a>
-      <a href="#locations" onclick="toggleMenu()">DFW Areas</a>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="./index.html" class="active">Overview</a>
+      <a href="./systems.html">Systems &amp; Financing</a>
+      <a href="./projects.html">Projects &amp; DFW</a>
+      <a href="./contact.html">Site Audit</a>
     </div>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
-      <div class="hero-grid">
+      <div class="hero-bg">
+        <img src="./assets/hero-install.jpg" alt="Dallas-Fort Worth residential rooftop solar installation"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80';" />
+      </div>
+      <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Dallas–Fort Worth • Texas Lic. #37586</span>
-          <h1>Solar &amp; Battery Systems Built for DFW Homeowners</h1>
-          <p>
-            Custom rooftop solar, Tesla Powerwall &amp; Enphase storage, EV chargers, and detach-and-reset
-            roofing coordination—backed by transparent engineering and full permitting.
+          <span class="eyebrow mono">Dallas–Fort Worth • TX Electrical Lic. #37586</span>
+          <h1>Precision Solar &amp; Battery Architecture for North Texas</h1>
+          <p class="hero-lead">
+            In-house licensed crews, Tesla Powerwall &amp; Enphase storage, full HOA and municipal permitting,
+            and transparent production guarantees—engineered in Richardson since 2009.
           </p>
-          <div class="stats">
-            <div class="stat"><strong>5.0 ★ (406)</strong><span>Google Reviews</span></div>
-            <div class="stat"><strong>3,200+</strong><span>Happy Customers</span></div>
-            <div class="stat"><strong>Since 2009</strong><span>DFW Experience</span></div>
+          <div class="hero-actions">
+            <a href="./systems.html" class="btn btn-primary">Explore Systems</a>
+            <a href="./projects.html" class="btn btn-outline-light">View DFW Portfolio</a>
+          </div>
+          <div class="metrics-row">
+            <div class="metric"><strong>5.0 ★ (406)</strong><span>Verified Google Reviews</span></div>
+            <div class="metric"><strong>3,200+</strong><span>DFW Installations</span></div>
+            <div class="metric"><strong>25-Year</strong><span>Production Guarantee</span></div>
           </div>
         </div>
 
-        <div class="estimator" aria-label="Demo Solar Estimator">
-          <h2>Instant Solar Estimate (Demo)</h2>
-          <p class="sub">On-domain preview—no broken SMS placeholders or external funnel redirects.</p>
-          <div class="step-bar"><div id="stepFill" class="step-fill"></div></div>
+        <form id="solarCalcForm" class="calc-panel" novalidate>
+          <span class="eyebrow mono">Instant Sizing Engine</span>
+          <h2>Estimate Your DFW System</h2>
+          <p class="calc-sub">Configure your monthly utility spend and backup goal for an instant technical profile.</p>
 
-          <div class="step active" data-step="1">
-            <label for="zipInput">DFW ZIP Code</label>
-            <input id="zipInput" type="text" inputmode="numeric" maxlength="5" placeholder="e.g., 75081" value="75081" />
-            <div id="zipErr" class="err" role="alert"></div>
-            <div class="step-nav">
-              <span></span>
-              <button class="btn btn-primary" type="button" onclick="validateZip()">Next →</button>
-            </div>
+          <div class="field">
+            <label for="calcZip"><span>DFW ZIP Code</span><span class="mono" style="color:var(--bronze);">TX</span></label>
+            <input id="calcZip" type="text" inputmode="numeric" maxlength="5" value="75081" placeholder="75081" />
+            <div id="calcZipErr" class="err-msg" role="alert"></div>
           </div>
 
-          <div class="step" data-step="2">
-            <label for="ownSelect">Property Type</label>
-            <select id="ownSelect">
-              <option value="Homeowner (Residential)">Homeowner (Residential)</option>
-              <option value="Commercial / Business">Commercial / Business</option>
-              <option value="Renter / Other">Renter / Other</option>
+          <div class="field">
+            <label for="calcBill"><span>Average Monthly Electric Bill</span><span id="calcBillVal" class="mono" style="color:var(--bronze);">$260/mo</span></label>
+            <input id="calcBill" type="range" min="100" max="800" step="20" value="260" />
+          </div>
+
+          <div class="field">
+            <label for="calcBattery"><span>Battery Backup Architecture</span></label>
+            <select id="calcBattery">
+              <option value="essential">Essential Load — 1x Tesla Powerwall 3</option>
+              <option value="whole">Whole-Home Backup — 2x Powerwall 3 + SPAN</option>
+              <option value="none">Grid-Tied Solar Array Only</option>
             </select>
-            <div class="step-nav">
-              <button class="btn btn-secondary" type="button" onclick="nextStep(1)">← Back</button>
-              <button class="btn btn-primary" type="button" onclick="nextStep(3)">Next →</button>
-            </div>
           </div>
 
-          <div class="step" data-step="3">
-            <label for="billRange">Average Monthly Electric Bill: $<span id="billVal">240</span></label>
-            <input id="billRange" type="range" min="80" max="800" step="20" value="240" />
-            <div class="step-nav">
-              <button class="btn btn-secondary" type="button" onclick="nextStep(2)">← Back</button>
-              <button class="btn btn-primary" type="button" onclick="nextStep(4)">Preview Estimate →</button>
-            </div>
+          <div class="calc-output">
+            <div class="calc-output-item"><span class="mono">Array</span><strong id="outKw">7.8 kW DC</strong></div>
+            <div class="calc-output-item"><span class="mono">Storage</span><strong id="outStorage">13.5 kWh</strong></div>
+            <div class="calc-output-item"><span class="mono">Est. Offset</span><strong id="outSavings">~$2,558/yr</strong></div>
           </div>
 
-          <div class="step" data-step="4">
-            <div class="preview-box" id="estimateSummary"></div>
-            <div class="step-nav" style="margin-top:0.85rem;">
-              <button class="btn btn-secondary" type="button" onclick="nextStep(1)">Restart</button>
-              <button class="btn btn-primary" type="button" onclick="openContact()">Cutover Scope</button>
-            </div>
-          </div>
-        </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Generate Engineering Proposal →</button>
+        </form>
       </div>
     </section>
 
-    <div class="badges-bar" aria-label="Certifications and Partners">
-      <div class="badges-grid" id="badgesGrid"></div>
+    <div class="cert-strip" aria-label="Certifications and Manufacturing Partners">
+      <div class="container">
+        <div id="certGrid" class="cert-grid"></div>
+      </div>
     </div>
 
-    <section id="services">
+    <section class="section">
       <div class="container">
         <div class="sec-head">
-          <h2>Core Solar &amp; Grid Services</h2>
-          <p>Residential, commercial, battery backup, EV charging, maintenance, and roof detach/reset.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card"><h3>Residential Solar</h3><p>Custom array design, HOA/city permitting, utility interconnection, and 25-year hardware coverage.</p></article>
-          <article class="card"><h3>Battery Backup &amp; SPAN</h3><p>Whole-home or critical-load storage with Tesla Powerwall, Enphase, and smart panel load management.</p></article>
-          <article class="card"><h3>Commercial Solar</h3><p>CapEx and tax-incentive modeling for DFW warehouses, offices, and multi-site operators.</p></article>
-          <article class="card"><h3>Detach &amp; Reset</h3><p>Coordinated removal and reinstallation with roofing contractors—including insurance-aligned quoting.</p></article>
-          <article class="card"><h3>EV Charger Installation</h3><p>Level 2 home and workplace chargers integrated cleanly with solar production.</p></article>
-          <article class="card"><h3>System Service &amp; Rescue</h3><p>Diagnostics, inverter replacements, and maintenance for orphan systems from closed installers.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="financing" class="alt">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Financing Options &amp; Long-Term Cost</h2>
-          <p>Compare ownership paths alongside an illustrative utility-vs-solar cost curve.</p>
-        </div>
-        <div class="grid-3" style="margin-bottom:1.5rem;">
-          <article class="card"><h3>Solar Loan</h3><p>Own the system, build equity over time, and keep incentives subject to lender terms.</p></article>
-          <article class="card"><h3>Cash Purchase</h3><p>Lowest lifetime cost with no financing interest or lender fees.</p></article>
-          <article class="card"><h3>Solar Lease</h3><p>Predictable monthly payments; review transfer and buyout terms before moving.</p></article>
-        </div>
-        <div class="card">
-          <div class="legend">
-            <span><i class="dot" style="background:#ef4444;"></i>Illustrative Utility Spend (Rising)</span>
-            <span><i class="dot" style="background:#0ea5e9;"></i>Illustrative Solar + Offset</span>
-          </div>
-          <svg viewBox="0 0 600 185" role="img" aria-label="Illustrative 25-year utility vs solar cost comparison" style="width:100%;height:auto;">
-            <line x1="48" y1="152" x2="580" y2="152" stroke="#94a3b8" stroke-width="2" />
-            <rect x="82" y="124" width="40" height="28" fill="#ef4444" rx="4" />
-            <rect x="128" y="138" width="40" height="14" fill="#0ea5e9" rx="4" />
-            <rect x="206" y="98" width="40" height="54" fill="#ef4444" rx="4" />
-            <rect x="252" y="132" width="40" height="20" fill="#0ea5e9" rx="4" />
-            <rect x="330" y="70" width="40" height="82" fill="#ef4444" rx="4" />
-            <rect x="376" y="128" width="40" height="24" fill="#0ea5e9" rx="4" />
-            <rect x="454" y="28" width="40" height="124" fill="#ef4444" rx="4" />
-            <rect x="500" y="124" width="40" height="28" fill="#0ea5e9" rx="4" />
-            <text x="125" y="173" font-size="11" fill="#475569" text-anchor="middle">Yr 5</text>
-            <text x="249" y="173" font-size="11" fill="#475569" text-anchor="middle">Yr 10</text>
-            <text x="373" y="173" font-size="11" fill="#475569" text-anchor="middle">Yr 15</text>
-            <text x="497" y="173" font-size="11" fill="#475569" text-anchor="middle">Yr 25</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section id="media">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Video &amp; Education Hub</h2>
-          <p>Local field-clip slot paired with the official Solartime USA YouTube channel.</p>
+          <span class="eyebrow mono">Capabilities</span>
+          <h2>End-to-End Solar &amp; Grid Engineering</h2>
+          <p>Every installation is handled by our own Richardson-based technicians—never handed off to anonymous subcontractors.</p>
         </div>
         <div class="grid-3">
           <article class="card">
-            <h3>Featured Field Clip</h3>
-            <div class="video-wrap">
-              <video id="promoVideo" controls preload="metadata" style="width:100%;display:block;">
-                <source src="./assets/promo-clip.mp4" type="video/mp4" />
-              </video>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="16"/><line x1="15" y1="4" x2="15" y2="16"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
             </div>
-            <p id="videoNote" class="video-note">Drop your downloaded clip at <code>./assets/promo-clip.mp4</code> to activate playback.</p>
+            <h3>Residential Solar Arrays</h3>
+            <p>High-efficiency REC &amp; Tier-1 monocrystalline systems engineered for Texas hail, wind loads, and peak summer output.</p>
           </article>
           <article class="card">
-            <h3>Solartime YouTube Channel</h3>
-            <p>Watch breakdowns on panel efficiency, warranties, shading tests, and home batteries.</p>
-            <p style="margin-top:0.85rem;">
-              <a class="btn btn-secondary" href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">Open @solartimeusa →</a>
-            </p>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="10" y1="2" x2="14" y2="2"/><path d="M13 8l-3 5h4l-3 5"/></svg>
+            </div>
+            <h3>Battery Storage &amp; SPAN</h3>
+            <p>Seamless ERCOT outage protection with Tesla Powerwall 3, Enphase IQ Battery, and circuit-level SPAN smart panels.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <h3>Commercial Solar</h3>
+            <p>Turnkey flat-roof and ground-mount commercial systems across DFW built around measurable ROI and federal tax incentives.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Roof Detach &amp; Reset</h3>
+            <p>Direct coordination with your roofing contractor for insurance-aligned removal, safe storage, and rapid reinstallation.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>EV Charger Integration</h3>
+            <p>Level 2 Tesla Wall Connector and universal EV chargers wired cleanly into your home's solar production profile.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Orphan System Rescue</h3>
+            <p>Fast diagnostics, inverter replacements, and ongoing maintenance for homeowners left behind by bankrupt solar installers.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="team" class="alt">
+    <section class="section section-dark">
       <div class="container">
         <div class="sec-head">
-          <h2>Leadership &amp; Field Team</h2>
-          <p>Real operators—broken template social links removed until confirmed.</p>
-        </div>
-        <div class="grid-3" id="teamGrid"></div>
-      </div>
-    </section>
-
-    <section id="reviews">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Verified Customer Stories</h2>
-          <p>Selected highlights from 406 five-star Google Reviews across Dallas–Fort Worth.</p>
+          <span class="eyebrow mono">Verified Reputation</span>
+          <h2>5.0 Stars Across 406 DFW Homeowners</h2>
+          <p>Honest quotes, direct communication with project managers, and zero surprise charges.</p>
         </div>
         <div class="grid-3">
-          <article class="card">
-            <h3>Stephen Shade • ★★★★★</h3>
-            <p>“Found Solar Time through EnergySage... panels are producing as expected and my battery is keeping the house running all night.”</p>
+          <article class="card card-dark">
+            <div class="stars">★★★★★</div>
+            <p>“Found Solar Time through EnergySage. Kathryn kept me updated every step of the way. My panels are producing as expected and my battery keeps the house running all night.”</p>
+            <div class="review-author">Stephen Shade — Local Guide</div>
           </article>
-          <article class="card">
-            <h3>Roxanne Bogdan • ★★★★★</h3>
-            <p>“Immediate quote on the same day... worked with my roofing company directly to remove and reinstall our 86 panels.”</p>
+          <article class="card card-dark">
+            <div class="stars">★★★★★</div>
+            <p>“Immediate same-day quote that matched my insurance payout. They worked directly with my roofer to remove and reinstall all 86 panels—and an actual person answered every call.”</p>
+            <div class="review-author">Roxanne Bogdan — DFW Homeowner</div>
           </article>
-          <article class="card">
-            <h3>David Dance • ★★★★★</h3>
-            <p>“My original installer filed bankruptcy. They responded in 24 hours, replaced the inverter on schedule, and honored the quote.”</p>
+          <article class="card card-dark">
+            <div class="stars">★★★★★</div>
+            <p>“My original installer filed bankruptcy. Solartime responded within 24 hours, sent a technician four days later, and replaced my failed inverter at the exact price quoted.”</p>
+            <div class="review-author">David Dance — DFW Homeowner</div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="locations" class="alt">
+    <section class="section section-white">
       <div class="container">
         <div class="sec-head">
-          <h2>Dallas–Fort Worth Service Areas</h2>
-          <p>Search all 59 DFW cities served from Richardson, TX.</p>
+          <span class="eyebrow mono">Leadership</span>
+          <h2>Family-Owned. Built for the Long Haul.</h2>
+          <p>Founded in 2009 with deep roots across Dallas–Fort Worth and international solar engineering experience.</p>
         </div>
-        <input id="citySearch" type="search" placeholder="Filter DFW city (e.g., Frisco, Plano, Allen)..." style="max-width:380px;" />
-        <div id="cityList" class="cities"></div>
+        <div id="teamGrid" class="grid-3"></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <h4>Solartime USA</h4>
-        <p>1758 Firman Dr. STE 100, Richardson, TX 75081</p>
-        <p>Mon–Fri: 08:00 AM – 05:00 PM<br />Electrical Contractor License #: 37586</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>SOLARTIME USA</h4>
+          <p>1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+          <p>Mon–Fri: 08:00 AM – 05:00 PM<br />TX Electrical Contractor Lic. #37586</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./systems.html">Systems &amp; Financing</a></li>
+            <li><a href="./projects.html">DFW Projects &amp; Areas</a></li>
+            <li><a href="./contact.html">Request Site Audit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Direct Desk</h4>
+          <ul>
+            <li>+1 (972) 675-7725</li>
+            <li>info@solartimeusa.com</li>
+            <li>Exclusive Military &amp; First Responder Discount</li>
+            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Solar Blog →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Contact (Demo Mode)</h4>
-        <ul>
-          <li>Phone: +1 (972) 675-7725</li>
-          <li>Email: info@solartimeusa.com</li>
-          <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Blog</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <span>© 2026 Solartime USA. All rights reserved.</span>
+        <span class="mono">Architectural Demo by Proficient Push</span>
       </div>
-      <div>
-        <h4>Follow</h4>
-        <ul>
-          <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal-bar">
-      <span>Copyright © 2026 Solartime USA</span>
-      <span>Non-converting preview prepared by Proficient Push</span>
     </div>
   </footer>
 
-  <dialog id="contactModal">
-    <h3 style="margin:0 0 0.4rem;">Demo Preview Mode</h3>
-    <p style="margin:0 0 1rem;color:#475569;font-size:0.92rem;">
-      Live lead capture, click-to-call tracking, SMS consent webhooks, and CRM routing are intentionally disabled in this preview.
-      During cutover, Proficient Push wires production endpoints, 301 redirects, JSON-LD schema, and full QA.
-    </p>
-    <button class="btn btn-primary" type="button" onclick="closeContact()">Close Preview</button>
+  <dialog id="demoDialog" class="demo-dialog">
+    <span class="eyebrow mono">Preview Mode</span>
+    <h3 id="dialogTitle" style="margin-bottom:0.5rem;">Interactive Preview</h3>
+    <p id="dialogBody" style="margin:0;color:#9ca3af;font-size:0.9rem;"></p>
+    <div id="dialogSummary" class="dialog-summary"></div>
+    <button id="dialogClose" class="btn btn-primary" type="button">Return to Preview</button>
   </dialog>
 
-  <script>
-    const badges = [
-      ["./assets/tesla-powerwall.png", "Tesla Powerwall Certified"],
-      ["./assets/tesla-energy.png", "Tesla Energy Certified"],
-      ["./assets/enphase-silver.png", "Enphase Silver Installer"],
-      ["./assets/bbb-aplus.png", "BBB A+ Accredited"],
-      ["./assets/energysage.png", "EnergySage"],
-      ["./assets/span.png", "SPAN Certified"],
-      ["./assets/rec.png", "REC Partner"]
-    ];
-
-    const team = [
-      ["./assets/martyna.jpg", "Martyna Kowalczyk", "Founder & CEO"],
-      ["./assets/dorotha.jpg", "Dorotha Mierzwa", "Business Partner"],
-      ["./assets/pawel.jpg", "Pawel Mierzwa", "Co-Founder, COO"]
-    ];
-
-    const cities = [
-      "Addison","Allen","Argyle","Arlington","Bedford","Carrollton","Cedar Hill","Cleburne","Colleyville",
-      "Coppell","Corinth","Dallas","Denton","DeSoto","Duncanville","Ennis","Euless","Fairview","Farmers Branch",
-      "Fate","Flower Mound","Forney","Fort Worth","Frisco","Garland","Grand Prairie","Grapevine","Heath",
-      "Highland Park","Hurst","Hutchins","Irving","Justin","Kaufman","Keller","Lewisville","Little Elm","Lucas",
-      "Mansfield","McKinney","Melissa","Mesquite","Midlothian","North Richland Hills","Ovilla","Plano","Prosper",
-      "Richardson","Rockwall","Rowlett","Sachse","Saginaw","Seagoville","Southlake","Terrell","The Colony",
-      "University Park","Waxahachie","Wylie"
-    ];
-
-    // Safe logo fallback
-    const brandLogo = document.getElementById("brandLogo");
-    brandLogo.addEventListener("error", () => brandLogo.remove());
-
-    // Render certifications safely
-    function renderBadges() {
-      const grid = document.getElementById("badgesGrid");
-      grid.innerHTML = "";
-      badges.forEach(([src, label]) => {
-        const tile = document.createElement("div");
-        tile.className = "badge-tile";
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = label;
-        img.addEventListener("error", () => {
-          const span = document.createElement("span");
-          span.textContent = label;
-          img.replaceWith(span);
-        });
-        tile.appendChild(img);
-        grid.appendChild(tile);
-      });
-    }
-
-    // Render team cards safely with initials fallback
-    function renderTeam() {
-      const grid = document.getElementById("teamGrid");
-      grid.innerHTML = "";
-      team.forEach(([src, name, role]) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const img = document.createElement("img");
-        img.className = "team-img";
-        img.src = src;
-        img.alt = name;
-        img.addEventListener("error", () => {
-          const fallback = document.createElement("div");
-          fallback.className = "team-fallback";
-          fallback.textContent = name.split(" ").map(part => part[0]).join("");
-          img.replaceWith(fallback);
-        });
-
-        const h3 = document.createElement("h3");
-        h3.textContent = name;
-        const p = document.createElement("p");
-        p.textContent = role;
-
-        card.append(img, h3, p);
-        grid.appendChild(card);
-      });
-    }
-
-    // Mobile menu
-    function toggleMenu() {
-      const menu = document.getElementById("mobileMenu");
-      const open = menu.classList.toggle("open");
-      document.getElementById("burgerBtn").setAttribute("aria-expanded", String(open));
-    }
-
-    // Modal controls
-    const contactModal = document.getElementById("contactModal");
-    contactModal.addEventListener("click", (e) => {
-      if (e.target === contactModal) closeContact();
-    });
-    function openContact() {
-      try { contactModal.showModal(); } catch { contactModal.setAttribute("open", ""); }
-    }
-    function closeContact() {
-      try { contactModal.close(); } catch { contactModal.removeAttribute("open"); }
-    }
-
-    // Estimator logic
-    const zipInput = document.getElementById("zipInput");
-    zipInput.addEventListener("input", () => {
-      zipInput.value = zipInput.value.replace(/\D/g, "").slice(0, 5);
-    });
-    zipInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        validateZip();
-      }
-    });
-
-    const billRange = document.getElementById("billRange");
-    billRange.addEventListener("input", () => {
-      document.getElementById("billVal").textContent = billRange.value;
-    });
-
-    function validateZip() {
-      const raw = zipInput.value.trim();
-      const err = document.getElementById("zipErr");
-      if (!/^\d{5}$/.test(raw)) {
-        err.textContent = "Enter a valid 5-digit US ZIP code (e.g., 75081).";
-        return;
-      }
-      err.textContent = "";
-      nextStep(2);
-    }
-
-    function nextStep(stepNum) {
-      document.querySelectorAll(".step").forEach((el) => {
-        el.classList.toggle("active", Number(el.dataset.step) === stepNum);
-      });
-      document.getElementById("stepFill").style.width = (stepNum * 25) + "%";
-
-      if (stepNum === 4) {
-        const zip = zipInput.value.trim();
-        const own = document.getElementById("ownSelect").value;
-        const bill = Number(billRange.value);
-        const estKw = Math.max(4, Math.round((bill * 12) / 1350));
-
-        const box = document.getElementById("estimateSummary");
-        box.innerHTML = "";
-        const strong = document.createElement("strong");
-        strong.textContent = `ZIP ${zip} • ${own}`;
-        const br = document.createElement("br");
-        const text = document.createTextNode(
-          `Estimated system sizing: ~${estKw} kW DC based on $${bill}/mo (illustrative preview; live submission disabled).`
-        );
-        box.append(strong, br, text);
-      }
-    }
-
-    // City search filter
-    const citySearch = document.getElementById("citySearch");
-    citySearch.addEventListener("input", renderCities);
-
-    function renderCities() {
-      const q = citySearch.value.toLowerCase().trim();
-      const list = document.getElementById("cityList");
-      const filtered = cities.filter((c) => c.toLowerCase().includes(q));
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        const msg = document.createElement("p");
-        msg.style.color = "#475569";
-        msg.style.margin = "0.25rem 0 0";
-        msg.textContent = "No matching DFW city found.";
-        list.appendChild(msg);
-        return;
-      }
-
-      filtered.forEach((city) => {
-        const pill = document.createElement("span");
-        pill.className = "city-pill";
-        pill.textContent = city;
-        list.appendChild(pill);
-      });
-    }
-
-    // Hide video helper text once local video loads
-    const promoVideo = document.getElementById("promoVideo");
-    promoVideo.addEventListener("loadeddata", () => {
-      document.getElementById("videoNote").style.display = "none";
-    });
-
-    renderBadges();
-    renderTeam();
-    renderCities();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
