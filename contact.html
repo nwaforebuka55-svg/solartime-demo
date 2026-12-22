@@ -3,50 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Request a structured solar site audit, battery quote, or roof detach-and-reset estimate from Solartime USA in Richardson, TX." />
-  <title>Site Audit &amp; Contact | Solartime USA</title>
+  <meta name="description" content="Schedule a solar site audit, battery consultation, or roof detach-and-reset quote with Solartime USA in Richardson, TX." />
+  <title>Engineering Desk &amp; Site Audit | Solartime USA</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <span class="mono">Solartime USA — Architectural Concept by Proficient Push</span>
-      <span class="preview-pill mono">Interactive Preview</span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/solartime-logo.png" alt="Solartime USA" onerror="this.remove()" />
-        <span>SOLARTIME USA</span>
+      <a class="brand" href="./index.html" aria-label="Solartime USA Home">
+        <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+          <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+          <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+          <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+          <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+        </svg>
+        <span class="brand-text">SOLARTIME <span>USA</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="./index.html">Overview</a>
         <a href="./systems.html">Systems &amp; Financing</a>
-        <a href="./projects.html">Projects &amp; DFW</a>
-        <a href="./contact.html" class="active">Site Audit</a>
+        <a href="./projects.html">Portfolio &amp; DFW</a>
+        <a href="./contact.html" class="active">Engineering Desk</a>
       </nav>
-      <div class="nav-cta">
-        <span class="nav-phone mono">972-675-7725</span>
-        <a href="./contact.html" class="btn btn-primary">Request Audit</a>
+      <div class="nav-actions">
+        <a class="nav-tel mono" href="tel:+19726757725">972-675-7725</a>
+        <a class="btn btn-light" href="./contact.html">Book Site Audit</a>
         <button id="burgerBtn" class="burger" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div id="mobileDrawer" class="mobile-drawer">
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <div class="drawer-links">
       <a href="./index.html">Overview</a>
       <a href="./systems.html">Systems &amp; Financing</a>
-      <a href="./projects.html">Projects &amp; DFW</a>
-      <a href="./contact.html" class="active">Site Audit</a>
+      <a href="./projects.html">Portfolio &amp; DFW</a>
+      <a href="./contact.html" class="active">Engineering Desk</a>
     </div>
-  </header>
+    <a href="tel:+19726757725" class="btn btn-gold" style="width:100%;">Call 972-675-7725</a>
+  </div>
 
   <main>
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow mono">Richardson Engineering Desk</span>
-        <h1>Request a Structured Site Audit</h1>
-        <p>Submit your roof and energy profile for a transparent, no-pressure engineering quote—typically returned within 24 business hours.</p>
+        <h1>Book Your Structured <span class="serif-italic">Site Audit.</span></h1>
+        <p>Direct access to a North Texas project engineer—transparent pricing, realistic production modeling, and a response within 24 business hours.</p>
       </div>
     </section>
 
@@ -54,14 +57,14 @@
       <div class="container grid-2" style="align-items:start;">
         <form id="auditForm" class="card form-light" novalidate>
           <span class="eyebrow mono">Direct Intake</span>
-          <h2 style="font-size:1.45rem;margin-bottom:1.25rem;">Project Brief</h2>
+          <h2 style="font-size:1.65rem;margin-bottom:1.5rem;">Project Brief</h2>
 
           <div class="field">
             <label for="auditName">Full Name *</label>
             <input id="auditName" type="text" placeholder="Jordan Taylor" required />
           </div>
 
-          <div class="grid-2" style="gap:0.85rem;">
+          <div class="grid-2" style="gap:1rem;">
             <div class="field">
               <label for="auditEmail">Email Address *</label>
               <input id="auditEmail" type="email" placeholder="jordan@example.com" required />
@@ -72,7 +75,7 @@
             </div>
           </div>
 
-          <div class="grid-2" style="gap:0.85rem;">
+          <div class="grid-2" style="gap:1rem;">
             <div class="field">
               <label for="auditZip">DFW ZIP Code *</label>
               <input id="auditZip" type="text" inputmode="numeric" maxlength="5" placeholder="75081" required />
@@ -80,42 +83,46 @@
             <div class="field">
               <label for="auditService">Primary Scope</label>
               <select id="auditService">
-                <option value="New Residential Solar + Battery">New Residential Solar + Battery</option>
+                <option value="Residential Solar + Battery">Residential Solar + Battery</option>
                 <option value="Commercial Solar Installation">Commercial Solar Installation</option>
                 <option value="Roof Detach & Reset">Roof Detach &amp; Reset</option>
-                <option value="System Service / Inverter Rescue">System Service / Inverter Rescue</option>
+                <option value="Orphan System Service / Rescue">Orphan System Service / Rescue</option>
                 <option value="EV Charger Installation">EV Charger Installation</option>
               </select>
             </div>
           </div>
 
           <div class="field">
-            <label for="auditNotes">Roof / Utility Notes (Optional)</label>
-            <textarea id="auditNotes" rows="3" placeholder="Average monthly kWh/bill, HOA notes, or roof replacement timeline..."></textarea>
+            <label for="auditNotes">Project Notes (Optional)</label>
+            <textarea id="auditNotes" rows="3" placeholder="Average monthly electric bill, roof age, HOA requirements, or backup goals..."></textarea>
           </div>
 
-          <p style="font-size:0.76rem;color:var(--ink-muted);margin:0 0 1rem;">
-            By submitting, you agree to receive project updates from Solartime USA regarding your requested solar audit.
-            Reply STOP to opt out or HELP to (972) 675-7725. Standard message rates may apply.
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin:0 0 1.15rem;line-height:1.5;">
+            By submitting, you agree to receive project communications from Solartime USA regarding your requested solar audit.
+            Reply STOP to opt out or HELP to (972) 675-7725. Message and data rates may apply.
           </p>
 
           <div id="auditErr" class="err-msg" role="alert"></div>
-          <button type="submit" class="btn btn-dark" style="width:100%;">Submit Site Audit Request →</button>
+          <button type="submit" class="btn btn-dark" style="width:100%;">Submit Engineering Request →</button>
         </form>
 
-        <div style="display:grid;gap:1.25rem;">
+        <div style="display:grid;gap:1.5rem;">
           <article class="card card-dark">
-            <span class="eyebrow mono">DFW Headquarters</span>
-            <h3>Solartime USA — Richardson Desk</h3>
-            <p style="margin-top:0.6rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
-            <p style="margin-top:0.6rem;"><strong>Phone:</strong> +1 (972) 675-7725<br /><strong>Email:</strong> info@solartimeusa.com<br /><strong>Hours:</strong> Monday – Friday, 08:00 AM – 05:00 PM</p>
-            <p style="margin-top:0.6rem;color:var(--bronze);" class="mono">TX Electrical Contractor License #37586</p>
+            <span class="eyebrow mono">Headquarters</span>
+            <h3 style="margin-bottom:0.85rem;">Solartime USA — Richardson, TX</h3>
+            <p style="margin-bottom:0.85rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+            <p style="margin-bottom:0.85rem;">
+              <strong style="color:var(--white);">Phone:</strong> <a href="tel:+19726757725">+1 (972) 675-7725</a><br />
+              <strong style="color:var(--white);">Email:</strong> <a href="mailto:info@solartimeusa.com">info@solartimeusa.com</a><br />
+              <strong style="color:var(--white);">Hours:</strong> Monday – Friday, 8:00 AM – 5:00 PM
+            </p>
+            <span class="mono" style="color:var(--gold);">TX Electrical Contractor License #37586</span>
           </article>
 
           <article class="card">
-            <span class="eyebrow mono">Community Support</span>
+            <span class="eyebrow mono">Community Program</span>
             <h3>Exclusive Military &amp; First Responder Discount</h3>
-            <p>Ask our engineering desk about dedicated savings for active-duty military, veterans, and North Texas first responders.</p>
+            <p>We proudly offer dedicated pricing for active-duty military, veterans, and North Texas first responders. Mention your service during your site audit.</p>
           </article>
         </div>
       </div>
@@ -123,17 +130,17 @@
 
     <section class="section section-white">
       <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow mono">Execution Timeline</span>
-          <h2>Your 6-Step Solar Path</h2>
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow mono">Execution Protocol</span>
+          <h2>Your 6-Step Path to Power</h2>
         </div>
-        <div class="steps-grid">
-          <article class="step-card"><span class="step-num mono">STEP 01</span><h3>Free Consultation &amp; Custom Design</h3><p>Roof modeling, utility bill analysis, and realistic production estimates.</p></article>
-          <article class="step-card"><span class="step-num mono">STEP 02</span><h3>Permits &amp; HOA Approvals</h3><p>We handle city engineering stamps and HOA packets across DFW.</p></article>
-          <article class="step-card"><span class="step-num mono">STEP 03</span><h3>1–3 Day Installation</h3><p>Clean, code-compliant installation by our in-house licensed crews.</p></article>
-          <article class="step-card"><span class="step-num mono">STEP 04</span><h3>City Inspection</h3><p>We coordinate and pass final municipal electrical inspections.</p></article>
-          <article class="step-card"><span class="step-num mono">STEP 05</span><h3>System Activation (PTO)</h3><p>Utility interconnection and Permission to Operate sign-off.</p></article>
-          <article class="step-card"><span class="step-num mono">STEP 06</span><h3>Orientation &amp; 24/7 Monitoring</h3><p>Mobile app walkthrough and ongoing performance tracking.</p></article>
+        <div class="grid-3" data-reveal>
+          <article class="card"><span class="eyebrow mono">Step 01</span><h3>Consultation &amp; CAD Design</h3><p>Roof geometry modeling, shading analysis, and realistic production numbers.</p></article>
+          <article class="card"><span class="eyebrow mono">Step 02</span><h3>Permits &amp; HOA Packets</h3><p>Complete engineering stamps, municipal permits, and HOA sign-off handled in-house.</p></article>
+          <article class="card"><span class="eyebrow mono">Step 03</span><h3>1–3 Day Installation</h3><p>Clean, code-compliant mounting and electrical work by our licensed Richardson crews.</p></article>
+          <article class="card"><span class="eyebrow mono">Step 04</span><h3>Municipal Inspection</h3><p>We coordinate and pass final city structural and electrical sign-offs.</p></article>
+          <article class="card"><span class="eyebrow mono">Step 05</span><h3>Utility Activation (PTO)</h3><p>Bi-directional meter coordination and official Permission to Operate.</p></article>
+          <article class="card"><span class="eyebrow mono">Step 06</span><h3>Orientation &amp; 24/7 Monitoring</h3><p>App walkthrough and continuous system health visibility from day one.</p></article>
         </div>
       </div>
     </section>
@@ -143,51 +150,60 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SOLARTIME USA</h4>
-          <p>1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
-          <p>Mon–Fri: 08:00 AM – 05:00 PM<br />TX Electrical Contractor Lic. #37586</p>
+          <a class="brand" href="./index.html" style="margin-bottom:1.1rem;">
+            <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+              <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+              <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+              <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+              <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+            </svg>
+            <span class="brand-text">SOLARTIME <span>USA</span></span>
+          </a>
+          <p style="margin:0 0 0.6rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+          <p style="margin:0;">Mon–Fri: 8:00 AM – 5:00 PM<br />TX Electrical Contractor Lic. #37586</p>
         </div>
         <div>
-          <h4>Navigation</h4>
+          <h4 class="mono">Architecture</h4>
           <ul>
             <li><a href="./index.html">Overview</a></li>
             <li><a href="./systems.html">Systems &amp; Financing</a></li>
-            <li><a href="./projects.html">DFW Projects &amp; Areas</a></li>
-            <li><a href="./contact.html">Request Site Audit</a></li>
+            <li><a href="./projects.html">DFW Portfolio &amp; Cities</a></li>
+            <li><a href="./contact.html">Engineering Desk</a></li>
           </ul>
         </div>
         <div>
-          <h4>Direct Desk</h4>
+          <h4 class="mono">Direct Desk</h4>
           <ul>
-            <li>+1 (972) 675-7725</li>
-            <li>info@solartimeusa.com</li>
-            <li>Exclusive Military &amp; First Responder Discount</li>
-            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Solar Blog →</a></li>
+            <li><a href="tel:+19726757725">+1 (972) 675-7725</a></li>
+            <li><a href="mailto:info@solartimeusa.com">info@solartimeusa.com</a></li>
+            <li>Military &amp; First Responder Discount</li>
+            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Solar Insights Blog →</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h4 class="mono">Channels</h4>
           <ul>
+            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
             <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Solartime USA. All rights reserved.</span>
-        <span class="mono">Architectural Demo by Proficient Push</span>
+        <span class="mono">Dallas–Fort Worth, Texas</span>
       </div>
     </div>
   </footer>
 
-  <dialog id="demoDialog" class="demo-dialog">
-    <span class="eyebrow mono">Preview Mode</span>
-    <h3 id="dialogTitle" style="margin-bottom:0.5rem;">Interactive Preview</h3>
-    <p id="dialogBody" style="margin:0;color:#9ca3af;font-size:0.9rem;"></p>
-    <div id="dialogSummary" class="dialog-summary"></div>
-    <button id="dialogClose" class="btn btn-primary" type="button">Return to Preview</button>
+  <dialog id="statusDialog" class="status-dialog">
+    <span class="eyebrow mono">Solartime USA Engineering</span>
+    <h3 id="statusTitle" style="margin-bottom:0.5rem;">Confirmed</h3>
+    <p id="statusBody" style="margin:0;color:var(--light-muted);font-size:0.92rem;"></p>
+    <div id="statusSummary" class="status-summary"></div>
+    <button id="statusClose" class="btn btn-gold" type="button">Done</button>
   </dialog>
 
   <script src="./app.js"></script>
