@@ -3,57 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore Solartime USA residential, commercial, battery, and detach-and-reset solar projects across 59 Dallas-Fort Worth cities." />
-  <title>Projects &amp; DFW Coverage | Solartime USA</title>
+  <meta name="description" content="Explore Solartime USA's DFW solar, battery backup, commercial, and detach-and-reset portfolio across 59 North Texas municipalities." />
+  <title>Portfolio &amp; DFW Coverage | Solartime USA</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <span class="mono">Solartime USA — Architectural Concept by Proficient Push</span>
-      <span class="preview-pill mono">Interactive Preview</span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/solartime-logo.png" alt="Solartime USA" onerror="this.remove()" />
-        <span>SOLARTIME USA</span>
+      <a class="brand" href="./index.html" aria-label="Solartime USA Home">
+        <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+          <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+          <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+          <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+          <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+        </svg>
+        <span class="brand-text">SOLARTIME <span>USA</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="./index.html">Overview</a>
         <a href="./systems.html">Systems &amp; Financing</a>
-        <a href="./projects.html" class="active">Projects &amp; DFW</a>
-        <a href="./contact.html">Site Audit</a>
+        <a href="./projects.html" class="active">Portfolio &amp; DFW</a>
+        <a href="./contact.html">Engineering Desk</a>
       </nav>
-      <div class="nav-cta">
-        <span class="nav-phone mono">972-675-7725</span>
-        <a href="./contact.html" class="btn btn-primary">Request Audit</a>
+      <div class="nav-actions">
+        <a class="nav-tel mono" href="tel:+19726757725">972-675-7725</a>
+        <a class="btn btn-light" href="./contact.html">Book Site Audit</a>
         <button id="burgerBtn" class="burger" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div id="mobileDrawer" class="mobile-drawer">
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <div class="drawer-links">
       <a href="./index.html">Overview</a>
       <a href="./systems.html">Systems &amp; Financing</a>
-      <a href="./projects.html" class="active">Projects &amp; DFW</a>
-      <a href="./contact.html">Site Audit</a>
+      <a href="./projects.html" class="active">Portfolio &amp; DFW</a>
+      <a href="./contact.html">Engineering Desk</a>
     </div>
-  </header>
+    <a href="./contact.html" class="btn btn-gold" style="width:100%;">Request Site Audit →</a>
+  </div>
 
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow mono">DFW Field Record</span>
-        <h1>3,200+ Installations Across North Texas</h1>
-        <p>Filter our recent residential arrays, Tesla Powerwall storage walls, commercial flat-roof systems, and insurance-coordinated roof detach &amp; resets.</p>
+        <span class="eyebrow mono">Field Record</span>
+        <h1>3,200+ Installations Across <span class="serif-italic">North Texas.</span></h1>
+        <p>Residential rooftop arrays, Tesla Powerwall storage walls, commercial flat-roof systems, and insurance-aligned roof detach &amp; resets.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
+          <button class="filter-btn active" type="button" data-filter="all">All Deployments</button>
           <button class="filter-btn" type="button" data-filter="residential">Residential</button>
           <button class="filter-btn" type="button" data-filter="battery">Battery &amp; SPAN</button>
           <button class="filter-btn" type="button" data-filter="commercial">Commercial</button>
@@ -62,80 +65,74 @@
 
         <div class="grid-3">
           <article class="project-card" data-category="residential">
-            <div class="project-media">
-              <span class="project-tag mono">Residential</span>
-              <img src="./assets/project-frisco.jpg" alt="Frisco residential solar array"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">Residential</span>
+              <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80" alt="Frisco residential solar installation" />
             </div>
             <div class="project-body">
-              <h3>14.4 kW All-Black Rooftop Array</h3>
-              <p class="project-meta mono">Frisco, TX • 1-Day Install</p>
-              <p>Flush-mounted high-efficiency array engineered to match dark architectural shingles with concealed conduit routing.</p>
+              <span class="mono" style="color:var(--ink-muted);">Frisco, TX • 1-Day Install</span>
+              <h3>14.4 kW Flush-Mount Array</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">All-black REC modules integrated cleanly into a steep architectural shingle roofline with hidden attic conduit.</p>
             </div>
           </article>
 
           <article class="project-card" data-category="battery">
-            <div class="project-media">
-              <span class="project-tag mono">Battery &amp; SPAN</span>
-              <img src="./assets/project-plano.jpg" alt="Tesla Powerwall garage installation"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">Battery &amp; SPAN</span>
+              <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1000&q=80" alt="Plano dual Tesla Powerwall installation" />
             </div>
             <div class="project-body">
-              <h3>Dual Tesla Powerwall + Smart Load Wall</h3>
-              <p class="project-meta mono">Plano, TX • 27 kWh Storage</p>
-              <p>Whole-home ERCOT outage backup with automated HVAC load shedding and instant transfer switchover.</p>
+              <span class="mono" style="color:var(--ink-muted);">Plano, TX • 27 kWh Storage</span>
+              <h3>Dual Tesla Powerwall 3 + SPAN</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Whole-home ERCOT backup architecture with automated HVAC load shedding and instantaneous switchover.</p>
             </div>
           </article>
 
           <article class="project-card" data-category="commercial">
-            <div class="project-media">
-              <span class="project-tag mono">Commercial</span>
-              <img src="./assets/project-commercial.jpg" alt="Commercial flat roof solar installation"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">Commercial</span>
+              <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1000&q=80" alt="Richardson commercial flat-roof solar array" />
             </div>
             <div class="project-body">
-              <h3>85 kW Ballasted Commercial Array</h3>
-              <p class="project-meta mono">Richardson, TX • Flat Roof</p>
-              <p>Non-penetrating ballasted racking system offsetting peak daytime commercial utility demand charges.</p>
+              <span class="mono" style="color:var(--ink-muted);">Richardson, TX • 85 kW DC</span>
+              <h3>Ballasted Commercial Flat-Roof</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Non-penetrating racking system engineered to slash peak daytime commercial demand charges.</p>
             </div>
           </article>
 
           <article class="project-card" data-category="reset">
-            <div class="project-media">
-              <span class="project-tag mono">Detach &amp; Reset</span>
-              <img src="./assets/project-reset.jpg" alt="86-panel detach and reset roof project"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1595437193398-f24279553f4f?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">Detach &amp; Reset</span>
+              <img src="https://images.unsplash.com/photo-1595437193398-f24279553f4f?auto=format&fit=crop&w=1000&q=80" alt="McKinney 86-panel roof detach and reset" />
             </div>
             <div class="project-body">
-              <h3>86-Panel Insurance Roof Coordination</h3>
-              <p class="project-meta mono">McKinney, TX • Same-Week Turnaround</p>
-              <p>Full system removal, hardware inspection, and rapid reinstallation directly synced with the homeowner's roofing team.</p>
+              <span class="mono" style="color:var(--ink-muted);">McKinney, TX • Same-Week Reset</span>
+              <h3>86-Panel Hail Roof Coordination</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Full removal, hardware audit, and rapid reinstallation synchronized directly with the homeowner's roofing team.</p>
             </div>
           </article>
 
           <article class="project-card" data-category="residential">
-            <div class="project-media">
-              <span class="project-tag mono">Residential</span>
-              <img src="./assets/project-prosper.jpg" alt="Prosper estate solar installation"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">Residential</span>
+              <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?auto=format&fit=crop&w=1000&q=80" alt="Prosper estate solar and EV charger" />
             </div>
             <div class="project-body">
-              <h3>16.2 kW Estate Solar + EV Charger</h3>
-              <p class="project-meta mono">Prosper, TX • REC + Enphase</p>
-              <p>Split-plane south/west array paired with a 48A Level 2 garage EV charger and full HOA architectural sign-off.</p>
+              <span class="mono" style="color:var(--ink-muted);">Prosper, TX • 16.2 kW + EV</span>
+              <h3>Estate Solar &amp; 48A EV Wall</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Split-plane array with Enphase IQ8 microinverters, garage Level 2 EV charging, and complete HOA approval.</p>
             </div>
           </article>
 
           <article class="project-card" data-category="battery">
-            <div class="project-media">
-              <span class="project-tag mono">Orphan Rescue</span>
-              <img src="./assets/project-rescue.jpg" alt="Inverter replacement and system rescue"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80';" />
+            <div class="project-img">
+              <span class="project-badge mono">System Rescue</span>
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80" alt="Allen orphan inverter replacement" />
             </div>
             <div class="project-body">
-              <h3>Inverter Replacement &amp; Monitoring Rescue</h3>
-              <p class="project-meta mono">Allen, TX • 4-Day Dispatch</p>
-              <p>Restored full grid production for a homeowner abandoned by a bankrupt out-of-state solar installer.</p>
+              <span class="mono" style="color:var(--ink-muted);">Allen, TX • 4-Day Dispatch</span>
+              <h3>Orphan Inverter Rescue</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Full diagnostic recovery and inverter replacement for a DFW homeowner abandoned by a bankrupt installer.</p>
             </div>
           </article>
         </div>
@@ -144,50 +141,49 @@
 
     <section class="section section-dark">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <span class="eyebrow mono">Solar Education</span>
-          <h2>Solartime With Martyna — Video Library</h2>
-          <p>41,000+ subscribers rely on our transparent breakdowns of panel tech, shading tests, and real installation costs.</p>
+          <h2>Solartime With Martyna</h2>
+          <p>41,000+ subscribers trust our unfiltered engineering breakdowns of panel longevity, real shading tests, and installation economics.</p>
         </div>
-        <div class="grid-2">
+
+        <div class="grid-2" data-reveal>
           <article class="card card-dark">
             <span class="eyebrow mono">Field Footage</span>
-            <h3>DFW Installation &amp; Walkthrough</h3>
-            <div style="margin-top:0.85rem;border-radius:var(--radius);overflow:hidden;background:#000;">
+            <h3 style="margin-bottom:1rem;">North Texas Installation Walkthrough</h3>
+            <div style="background:#000;border-radius:2px;overflow:hidden;">
               <video controls preload="metadata" style="width:100%;display:block;"
-                poster="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80">
+                poster="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80">
                 <source src="./assets/promo-clip.mp4" type="video/mp4" />
               </video>
             </div>
           </article>
+
           <article class="card card-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <span class="eyebrow mono">YouTube Channel</span>
-              <h3>Featured Educational Deep-Dives</h3>
-              <p style="margin-bottom:1rem;">Watch unbiased engineering reviews before you sign any solar contract:</p>
-              <ul style="padding-left:1.1rem;color:#d1d5db;font-size:0.9rem;line-height:1.8;">
+              <span class="eyebrow mono">Featured Episodes</span>
+              <h3 style="margin-bottom:1rem;">Unbiased Solar Deep-Dives</h3>
+              <ul style="padding-left:1.15rem;color:var(--light-muted);line-height:2;margin:0 0 1.5rem;">
                 <li>Perovskite Solar Panels — 35% Efficiency Breakthrough?</li>
                 <li>Why Solar Panels Cost 3X More in USA vs. Europe</li>
-                <li>Real-World Shading Test Before Buying Powerwall 3</li>
-                <li>Which Solar Panels Actually Last 25 Years?</li>
+                <li>Shading Test — Watch Before Buying Powerwall 3</li>
+                <li>$30,000 Solar Mistake: Which Panels Actually Last 25 Years?</li>
               </ul>
             </div>
-            <div style="margin-top:1.25rem;">
-              <a class="btn btn-primary" href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a>
-            </div>
+            <a class="btn btn-gold" href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer" style="width:fit-content;">Watch on YouTube →</a>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section section-white">
-      <div class="container">
+      <div class="container" data-reveal>
         <div class="sec-head">
-          <span class="eyebrow mono">Service Territory</span>
-          <h2>59 Dallas–Fort Worth Municipalities Served</h2>
-          <p>Dispatched directly from our Richardson headquarters across the entire DFW Metroplex.</p>
+          <span class="eyebrow mono">DFW Service Territory</span>
+          <h2>59 Municipalities Dispatched From Richardson</h2>
+          <p>Search your city to confirm direct in-house installation and service coverage.</p>
         </div>
-        <input id="citySearch" class="city-search" type="search" placeholder="Filter by city (e.g., Frisco, Plano, Southlake, Allen)..." />
+        <input id="citySearch" class="city-search" type="search" placeholder="Search DFW city (e.g., Frisco, Plano, Southlake, Allen)..." />
         <div id="citiesWrap" class="cities-wrap"></div>
       </div>
     </section>
@@ -197,52 +193,53 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SOLARTIME USA</h4>
-          <p>1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
-          <p>Mon–Fri: 08:00 AM – 05:00 PM<br />TX Electrical Contractor Lic. #37586</p>
+          <a class="brand" href="./index.html" style="margin-bottom:1.1rem;">
+            <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+              <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+              <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+              <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+              <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+            </svg>
+            <span class="brand-text">SOLARTIME <span>USA</span></span>
+          </a>
+          <p style="margin:0 0 0.6rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+          <p style="margin:0;">Mon–Fri: 8:00 AM – 5:00 PM<br />TX Electrical Contractor Lic. #37586</p>
         </div>
         <div>
-          <h4>Navigation</h4>
+          <h4 class="mono">Architecture</h4>
           <ul>
             <li><a href="./index.html">Overview</a></li>
             <li><a href="./systems.html">Systems &amp; Financing</a></li>
-            <li><a href="./projects.html">DFW Projects &amp; Areas</a></li>
-            <li><a href="./contact.html">Request Site Audit</a></li>
+            <li><a href="./projects.html">DFW Portfolio &amp; Cities</a></li>
+            <li><a href="./contact.html">Engineering Desk</a></li>
           </ul>
         </div>
         <div>
-          <h4>Direct Desk</h4>
+          <h4 class="mono">Direct Desk</h4>
           <ul>
-            <li>+1 (972) 675-7725</li>
-            <li>info@solartimeusa.com</li>
-            <li>Exclusive Military &amp; First Responder Discount</li>
-            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Solar Blog →</a></li>
+            <li><a href="tel:+19726757725">+1 (972) 675-7725</a></li>
+            <li><a href="mailto:info@solartimeusa.com">info@solartimeusa.com</a></li>
+            <li>Military &amp; First Responder Discount</li>
+            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Solar Insights Blog →</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h4 class="mono">Channels</h4>
           <ul>
+            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
             <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Solartime USA. All rights reserved.</span>
-        <span class="mono">Architectural Demo by Proficient Push</span>
+        <span class="mono">Dallas–Fort Worth, Texas</span>
       </div>
     </div>
   </footer>
-
-  <dialog id="demoDialog" class="demo-dialog">
-    <span class="eyebrow mono">Preview Mode</span>
-    <h3 id="dialogTitle" style="margin-bottom:0.5rem;">Interactive Preview</h3>
-    <p id="dialogBody" style="margin:0;color:#9ca3af;font-size:0.9rem;"></p>
-    <div id="dialogSummary" class="dialog-summary"></div>
-    <button id="dialogClose" class="btn btn-primary" type="button">Return to Preview</button>
-  </dialog>
 
   <script src="./app.js"></script>
 </body>
