@@ -3,106 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Solartime USA — Engineered residential & commercial solar, Tesla Powerwall storage, and detach-and-reset roofing services across Dallas-Fort Worth." />
-  <title>Solartime USA | DFW Solar &amp; Battery Engineering</title>
+  <meta name="description" content="Solartime USA — Architectural residential & commercial solar, Tesla Powerwall storage, and licensed electrical engineering across Dallas–Fort Worth." />
+  <title>Solartime USA — Solar &amp; Energy Storage Architecture | Dallas–Fort Worth</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <span class="mono">Solartime USA — Architectural Concept by Proficient Push</span>
-      <span class="preview-pill mono">Interactive Preview</span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/solartime-logo.png" alt="Solartime USA" onerror="this.remove()" />
-        <span>SOLARTIME USA</span>
+      <a class="brand" href="./index.html" aria-label="Solartime USA Home">
+        <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+          <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+          <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+          <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+          <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+        </svg>
+        <span class="brand-text">SOLARTIME <span>USA</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="./index.html" class="active">Overview</a>
         <a href="./systems.html">Systems &amp; Financing</a>
-        <a href="./projects.html">Projects &amp; DFW</a>
-        <a href="./contact.html">Site Audit</a>
+        <a href="./projects.html">Portfolio &amp; DFW</a>
+        <a href="./contact.html">Engineering Desk</a>
       </nav>
-      <div class="nav-cta">
-        <span class="nav-phone mono">972-675-7725</span>
-        <a href="./contact.html" class="btn btn-primary">Request Audit</a>
+
+      <div class="nav-actions">
+        <a class="nav-tel mono" href="tel:+19726757725">972-675-7725</a>
+        <a class="btn btn-light" href="./contact.html">Book Site Audit</a>
         <button id="burgerBtn" class="burger" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div id="mobileDrawer" class="mobile-drawer">
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <div class="drawer-links">
       <a href="./index.html" class="active">Overview</a>
       <a href="./systems.html">Systems &amp; Financing</a>
-      <a href="./projects.html">Projects &amp; DFW</a>
-      <a href="./contact.html">Site Audit</a>
+      <a href="./projects.html">Portfolio &amp; DFW</a>
+      <a href="./contact.html">Engineering Desk</a>
     </div>
-  </header>
+    <div>
+      <p class="mono" style="color:var(--gold);margin:0 0 0.5rem;">Richardson Headquarters</p>
+      <p style="margin:0 0 1rem;color:var(--light-muted);font-size:0.9rem;">1758 Firman Dr. STE 100, Richardson, TX 75081<br />+1 (972) 675-7725</p>
+      <a href="./contact.html" class="btn btn-gold" style="width:100%;">Request Site Audit →</a>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
-      <div class="hero-bg">
-        <img src="./assets/hero-install.jpg" alt="Dallas-Fort Worth residential rooftop solar installation"
-          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80';" />
+      <div class="hero-media">
+        <!-- Replace src with client's flagship DFW architectural rooftop photo -->
+        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=2000&q=85" alt="Architectural residential solar array in North Texas" />
       </div>
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow mono">Dallas–Fort Worth • TX Electrical Lic. #37586</span>
-          <h1>Precision Solar &amp; Battery Architecture for North Texas</h1>
+      <div class="container hero-content">
+        <span class="hero-kicker mono">Dallas–Fort Worth • TX Electrical Contractor Lic. #37586</span>
+        <h1>Energy Independence, <span class="serif-italic">Engineered</span> for Texas Homes.</h1>
+        <div class="hero-bottom">
           <p class="hero-lead">
-            In-house licensed crews, Tesla Powerwall &amp; Enphase storage, full HOA and municipal permitting,
-            and transparent production guarantees—engineered in Richardson since 2009.
+            In-house licensed electricians, flush-mount REC solar arrays, Tesla Powerwall 3 storage, and
+            full HOA and municipal permitting—trusted across North Texas since 2009.
           </p>
           <div class="hero-actions">
-            <a href="./systems.html" class="btn btn-primary">Explore Systems</a>
+            <a href="#configurator" class="btn btn-gold">Configure Your System →</a>
             <a href="./projects.html" class="btn btn-outline-light">View DFW Portfolio</a>
           </div>
-          <div class="metrics-row">
-            <div class="metric"><strong>5.0 ★ (406)</strong><span>Verified Google Reviews</span></div>
-            <div class="metric"><strong>3,200+</strong><span>DFW Installations</span></div>
-            <div class="metric"><strong>25-Year</strong><span>Production Guarantee</span></div>
-          </div>
         </div>
-
-        <form id="solarCalcForm" class="calc-panel" novalidate>
-          <span class="eyebrow mono">Instant Sizing Engine</span>
-          <h2>Estimate Your DFW System</h2>
-          <p class="calc-sub">Configure your monthly utility spend and backup goal for an instant technical profile.</p>
-
-          <div class="field">
-            <label for="calcZip"><span>DFW ZIP Code</span><span class="mono" style="color:var(--bronze);">TX</span></label>
-            <input id="calcZip" type="text" inputmode="numeric" maxlength="5" value="75081" placeholder="75081" />
-            <div id="calcZipErr" class="err-msg" role="alert"></div>
-          </div>
-
-          <div class="field">
-            <label for="calcBill"><span>Average Monthly Electric Bill</span><span id="calcBillVal" class="mono" style="color:var(--bronze);">$260/mo</span></label>
-            <input id="calcBill" type="range" min="100" max="800" step="20" value="260" />
-          </div>
-
-          <div class="field">
-            <label for="calcBattery"><span>Battery Backup Architecture</span></label>
-            <select id="calcBattery">
-              <option value="essential">Essential Load — 1x Tesla Powerwall 3</option>
-              <option value="whole">Whole-Home Backup — 2x Powerwall 3 + SPAN</option>
-              <option value="none">Grid-Tied Solar Array Only</option>
-            </select>
-          </div>
-
-          <div class="calc-output">
-            <div class="calc-output-item"><span class="mono">Array</span><strong id="outKw">7.8 kW DC</strong></div>
-            <div class="calc-output-item"><span class="mono">Storage</span><strong id="outStorage">13.5 kWh</strong></div>
-            <div class="calc-output-item"><span class="mono">Est. Offset</span><strong id="outSavings">~$2,558/yr</strong></div>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width:100%;">Generate Engineering Proposal →</button>
-        </form>
       </div>
     </section>
 
-    <div class="cert-strip" aria-label="Certifications and Manufacturing Partners">
+    <div class="telemetry-bar">
+      <div class="container">
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <strong>5.0 ★ <span style="font-size:0.95rem;color:var(--gold);font-weight:500;">(406)</span></strong>
+            <span class="mono">Verified Google Reviews</span>
+          </div>
+          <div class="telemetry-cell">
+            <strong>3,200+</strong>
+            <span class="mono">North Texas Installations</span>
+          </div>
+          <div class="telemetry-cell">
+            <strong>17 Years</strong>
+            <span class="mono">Operating Since 2009</span>
+          </div>
+          <div class="telemetry-cell">
+            <strong>25-Year</strong>
+            <span class="mono">Hardware &amp; Production Guarantee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-bar" aria-label="Certified Hardware Partners">
       <div class="container">
         <div id="certGrid" class="cert-grid"></div>
       </div>
@@ -110,93 +103,140 @@
 
     <section class="section">
       <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow mono">Capabilities</span>
-          <h2>End-to-End Solar &amp; Grid Engineering</h2>
-          <p>Every installation is handled by our own Richardson-based technicians—never handed off to anonymous subcontractors.</p>
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow mono">Architecture &amp; Discipline</span>
+          <h2>Built by In-House Crews. <span class="serif-italic">Never Subcontracted.</span></h2>
+          <p>We design, permit, install, and service every system from our Richardson headquarters—eliminating the communication gaps that plague national sales brokers.</p>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="16"/><line x1="15" y1="4" x2="15" y2="16"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+
+        <div class="split-row" data-reveal>
+          <div class="split-media">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Flush-mount all-black residential solar array" />
+          </div>
+          <div class="split-body">
+            <span class="eyebrow mono">01 / Residential Solar</span>
+            <h3>Architectural Rooftop Arrays</h3>
+            <p>All-black, low-profile REC Alpha modules paired with concealed conduit runs and structural wind/hail engineering designed specifically for North Texas roofs.</p>
+            <div class="spec-pills">
+              <span class="spec-pill mono">1–3 Day Install</span>
+              <span class="spec-pill mono">Full HOA &amp; City Permits</span>
+              <span class="spec-pill mono">25-Yr Production Guarantee</span>
             </div>
-            <h3>Residential Solar Arrays</h3>
-            <p>High-efficiency REC &amp; Tier-1 monocrystalline systems engineered for Texas hail, wind loads, and peak summer output.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="10" y1="2" x2="14" y2="2"/><path d="M13 8l-3 5h4l-3 5"/></svg>
+            <a href="./systems.html" class="btn btn-outline-dark">Explore Residential Specs →</a>
+          </div>
+        </div>
+
+        <div class="split-row reverse" data-reveal>
+          <div class="split-media">
+            <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1200&q=80" alt="Home battery storage and smart panel integration" />
+          </div>
+          <div class="split-body">
+            <span class="eyebrow mono">02 / ERCOT Resilience</span>
+            <h3>Tesla Powerwall 3 &amp; SPAN Smart Panels</h3>
+            <p>Keep HVAC, refrigeration, and critical circuits running seamlessly during Texas grid outages—with circuit-level control right from your phone.</p>
+            <div class="spec-pills">
+              <span class="spec-pill mono">Tesla Certified</span>
+              <span class="spec-pill mono">Enphase Silver</span>
+              <span class="spec-pill mono">SPAN Certified</span>
             </div>
-            <h3>Battery Storage &amp; SPAN</h3>
-            <p>Seamless ERCOT outage protection with Tesla Powerwall 3, Enphase IQ Battery, and circuit-level SPAN smart panels.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            <a href="./systems.html" class="btn btn-outline-dark">Compare Backup Tiers →</a>
+          </div>
+        </div>
+
+        <div class="split-row" data-reveal>
+          <div class="split-media">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80" alt="Commercial solar and roof detach and reset services" />
+          </div>
+          <div class="split-body">
+            <span class="eyebrow mono">03 / Commercial &amp; Lifecycle Care</span>
+            <h3>Commercial Arrays, Detach &amp; Reset, and System Rescue</h3>
+            <p>From 100 kW commercial flat roofs to insurance-coordinated hail roof resets and orphan inverter rescues for homeowners abandoned by bankrupt installers.</p>
+            <div class="spec-pills">
+              <span class="spec-pill mono">Same-Day Insurance Quotes</span>
+              <span class="spec-pill mono">EV Level 2 Chargers</span>
+              <span class="spec-pill mono">24-Hr Service Dispatch</span>
             </div>
-            <h3>Commercial Solar</h3>
-            <p>Turnkey flat-roof and ground-mount commercial systems across DFW built around measurable ROI and federal tax incentives.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <h3>Roof Detach &amp; Reset</h3>
-            <p>Direct coordination with your roofing contractor for insurance-aligned removal, safe storage, and rapid reinstallation.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <h3>EV Charger Integration</h3>
-            <p>Level 2 Tesla Wall Connector and universal EV chargers wired cleanly into your home's solar production profile.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>Orphan System Rescue</h3>
-            <p>Fast diagnostics, inverter replacements, and ongoing maintenance for homeowners left behind by bankrupt solar installers.</p>
-          </article>
+            <a href="./contact.html" class="btn btn-dark">Speak With Engineering →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section id="configurator" class="section section-dark">
       <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow mono">Verified Reputation</span>
-          <h2>5.0 Stars Across 406 DFW Homeowners</h2>
-          <p>Honest quotes, direct communication with project managers, and zero surprise charges.</p>
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow mono">Live Engineering Console</span>
+          <h2>Size Your North Texas System</h2>
+          <p>Dial in your monthly utility spend and backup requirements to generate an instant preliminary architecture.</p>
         </div>
-        <div class="grid-3">
-          <article class="card card-dark">
-            <div class="stars">★★★★★</div>
-            <p>“Found Solar Time through EnergySage. Kathryn kept me updated every step of the way. My panels are producing as expected and my battery keeps the house running all night.”</p>
-            <div class="review-author">Stephen Shade — Local Guide</div>
-          </article>
-          <article class="card card-dark">
-            <div class="stars">★★★★★</div>
-            <p>“Immediate same-day quote that matched my insurance payout. They worked directly with my roofer to remove and reinstall all 86 panels—and an actual person answered every call.”</p>
-            <div class="review-author">Roxanne Bogdan — DFW Homeowner</div>
-          </article>
-          <article class="card card-dark">
-            <div class="stars">★★★★★</div>
-            <p>“My original installer filed bankruptcy. Solartime responded within 24 hours, sent a technician four days later, and replaced my failed inverter at the exact price quoted.”</p>
-            <div class="review-author">David Dance — DFW Homeowner</div>
-          </article>
+
+        <form id="energyConsole" class="console-shell" data-reveal novalidate>
+          <div class="console-inputs">
+            <span class="eyebrow mono">Input Parameters</span>
+            <div class="field">
+              <label for="cZip"><span>DFW Service ZIP Code</span><span class="mono" style="color:var(--gold);">TEXAS</span></label>
+              <input id="cZip" type="text" inputmode="numeric" maxlength="5" value="75081" placeholder="75081" />
+              <div id="cZipErr" class="err-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="cBill"><span>Average Monthly Electric Bill</span><span id="cBillVal" class="mono" style="color:var(--gold);">$280/mo</span></label>
+              <input id="cBill" type="range" min="100" max="800" step="20" value="280" />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="cBackup"><span>Storage &amp; Outage Protection</span></label>
+              <select id="cBackup">
+                <option value="essential">Essential Load Backup — 1x Tesla Powerwall 3 (13.5 kWh)</option>
+                <option value="whole">Whole-Home Backup — 2x Tesla Powerwall 3 + SPAN (27.0 kWh)</option>
+                <option value="none">Grid-Tied Solar Only (Battery-Ready Inverter)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="console-outputs">
+            <div>
+              <span class="eyebrow mono">Preliminary Specification</span>
+              <div class="readout-grid">
+                <div class="readout-box"><span class="mono">Array Size</span><strong id="outKw">8.6 kW DC</strong></div>
+                <div class="readout-box"><span class="mono">Hardware</span><strong id="outPanels">21x 420W Modules</strong></div>
+                <div class="readout-box"><span class="mono">Storage</span><strong id="outStorage">13.5 kWh (1x PW3)</strong></div>
+                <div class="readout-box"><span class="mono">Est. Offset</span><strong id="outSavings">$2,822/yr</strong></div>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-gold" style="width:100%;">Request Custom Roof Layout →</button>
+              <p style="margin:0.75rem 0 0;font-size:0.76rem;color:var(--light-muted);">No automated robocalls. Reviewed directly by a Richardson solar engineer.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-carbon">
+      <div class="container" data-reveal>
+        <span class="eyebrow mono">5.0 ★ Verified Google Reputation</span>
+        <div class="review-stage">
+          <blockquote id="reviewQuote" class="review-quote"></blockquote>
+          <div class="review-meta">
+            <div>
+              <strong id="reviewAuthor" style="display:block;color:var(--white);font-size:1rem;"></strong>
+              <span id="reviewRole" class="mono" style="color:var(--gold);"></span>
+            </div>
+            <div id="reviewTabs" class="review-tabs" aria-label="Select customer review"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section section-white">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <span class="eyebrow mono">Leadership</span>
-          <h2>Family-Owned. Built for the Long Haul.</h2>
-          <p>Founded in 2009 with deep roots across Dallas–Fort Worth and international solar engineering experience.</p>
+          <h2>Family-Owned Since 2009.</h2>
+          <p>When you call Solartime USA, you speak directly with the people responsible for your system's performance for the next 25 years.</p>
         </div>
-        <div id="teamGrid" class="grid-3"></div>
+        <div id="teamGrid" class="grid-3" data-reveal></div>
       </div>
     </section>
   </main>
@@ -205,51 +245,60 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SOLARTIME USA</h4>
-          <p>1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
-          <p>Mon–Fri: 08:00 AM – 05:00 PM<br />TX Electrical Contractor Lic. #37586</p>
+          <a class="brand" href="./index.html" style="margin-bottom:1.1rem;">
+            <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+              <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+              <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+              <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+              <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+            </svg>
+            <span class="brand-text">SOLARTIME <span>USA</span></span>
+          </a>
+          <p style="margin:0 0 0.6rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+          <p style="margin:0;">Mon–Fri: 8:00 AM – 5:00 PM<br />TX Electrical Contractor Lic. #37586</p>
         </div>
         <div>
-          <h4>Navigation</h4>
+          <h4 class="mono">Architecture</h4>
           <ul>
             <li><a href="./index.html">Overview</a></li>
             <li><a href="./systems.html">Systems &amp; Financing</a></li>
-            <li><a href="./projects.html">DFW Projects &amp; Areas</a></li>
-            <li><a href="./contact.html">Request Site Audit</a></li>
+            <li><a href="./projects.html">DFW Portfolio &amp; Cities</a></li>
+            <li><a href="./contact.html">Engineering Desk</a></li>
           </ul>
         </div>
         <div>
-          <h4>Direct Desk</h4>
+          <h4 class="mono">Direct Desk</h4>
           <ul>
-            <li>+1 (972) 675-7725</li>
-            <li>info@solartimeusa.com</li>
-            <li>Exclusive Military &amp; First Responder Discount</li>
-            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Solar Blog →</a></li>
+            <li><a href="tel:+19726757725">+1 (972) 675-7725</a></li>
+            <li><a href="mailto:info@solartimeusa.com">info@solartimeusa.com</a></li>
+            <li>Military &amp; First Responder Discount</li>
+            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Solar Insights Blog →</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h4 class="mono">Channels</h4>
           <ul>
+            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
             <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Solartime USA. All rights reserved.</span>
-        <span class="mono">Architectural Demo by Proficient Push</span>
+        <span class="mono">Dallas–Fort Worth, Texas</span>
       </div>
     </div>
   </footer>
 
-  <dialog id="demoDialog" class="demo-dialog">
-    <span class="eyebrow mono">Preview Mode</span>
-    <h3 id="dialogTitle" style="margin-bottom:0.5rem;">Interactive Preview</h3>
-    <p id="dialogBody" style="margin:0;color:#9ca3af;font-size:0.9rem;"></p>
-    <div id="dialogSummary" class="dialog-summary"></div>
-    <button id="dialogClose" class="btn btn-primary" type="button">Return to Preview</button>
+  <dialog id="statusDialog" class="status-dialog">
+    <span class="eyebrow mono">Solartime USA Engineering</span>
+    <h3 id="statusTitle" style="margin-bottom:0.5rem;">Confirmed</h3>
+    <p id="statusBody" style="margin:0;color:var(--light-muted);font-size:0.92rem;"></p>
+    <div id="statusSummary" class="status-summary"></div>
+    <button id="statusClose" class="btn btn-gold" type="button">Done</button>
   </dialog>
 
   <script src="./app.js"></script>
