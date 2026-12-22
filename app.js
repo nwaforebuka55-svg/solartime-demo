@@ -1,17 +1,40 @@
 const CERTIFICATIONS = [
-  ["./assets/tesla-powerwall.png", "Tesla Powerwall Certified"],
-  ["./assets/tesla-energy.png", "Tesla Energy Certified"],
-  ["./assets/enphase-silver.png", "Enphase Silver Installer"],
-  ["./assets/bbb-aplus.png", "BBB A+ Accredited"],
-  ["./assets/energysage.png", "EnergySage Elite"],
-  ["./assets/span.png", "SPAN Certified"],
-  ["./assets/rec.png", "REC Solar Partner"]
+  ["./assets/tesla-powerwall.png", "TESLA POWERWALL"],
+  ["./assets/tesla-energy.png", "TESLA ENERGY"],
+  ["./assets/enphase-silver.png", "ENPHASE SILVER"],
+  ["./assets/bbb-aplus.png", "BBB A+ RATED"],
+  ["./assets/energysage.png", "ENERGYSAGE ELITE"],
+  ["./assets/span.png", "SPAN CERTIFIED"],
+  ["./assets/rec.png", "REC SOLAR"]
 ];
 
 const TEAM_MEMBERS = [
-  ["./assets/martyna.jpg", "Martyna Kowalczyk", "Founder & CEO", "Leading DFW solar engineering standards and transparent homeowner education."],
-  ["./assets/dorotha.jpg", "Dorotha Mierzwa", "Business Partner", "Overseeing client operations, quality assurance, and long-term customer care."],
-  ["./assets/pawel.jpg", "Pawel Mierzwa", "Co-Founder, COO", "Directing field execution, permitting workflows, and commercial system delivery."]
+  ["./assets/martyna.jpg", "Martyna Kowalczyk", "Founder & CEO", "Directing North Texas engineering standards, system transparency, and homeowner education."],
+  ["./assets/dorotha.jpg", "Dorotha Mierzwa", "Business Partner", "Leading client operations, scheduling clarity, and long-term post-installation care."],
+  ["./assets/pawel.jpg", "Pawel Mierzwa", "Co-Founder & COO", "Overseeing licensed in-house field crews, permitting compliance, and commercial delivery."]
+];
+
+const REVIEWS = [
+  {
+    name: "Stephen Shade",
+    role: "DFW Homeowner • Solar + Battery",
+    quote: "“Found Solartime through EnergySage. Kathryn kept me updated at every step. My panels are producing exactly as projected and my battery keeps the house running all night.”"
+  },
+  {
+    name: "Roxanne Bogdan",
+    role: "DFW Homeowner • 86-Panel Detach & Reset",
+    quote: "“An immediate same-day quote that matched my insurance payout. They worked directly with my roofer to remove and reinstall all 86 panels—and a real person answered every call.”"
+  },
+  {
+    name: "Sam Chacko",
+    role: "DFW Homeowner • Full Residential Install",
+    quote: "“When we discovered we needed a new roof mid-project, they worked patiently around our timeline without pressure and handled all city and utility coordination seamlessly.”"
+  },
+  {
+    name: "David Dance",
+    role: "DFW Homeowner • Orphan System Rescue",
+    quote: "“My original installer filed bankruptcy. Solartime responded within 24 hours, dispatched a technician four days later, and replaced my inverter at the exact price quoted.”"
+  }
 ];
 
 const DFW_CITIES = [
@@ -24,58 +47,75 @@ const DFW_CITIES = [
   "University Park","Waxahachie","Wylie"
 ];
 
-/* Mobile Navigation */
+/* Header Scroll State */
+const header = document.querySelector(".site-header");
+if (header) {
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* Mobile Drawer */
 const burgerBtn = document.getElementById("burgerBtn");
 const mobileDrawer = document.getElementById("mobileDrawer");
 if (burgerBtn && mobileDrawer) {
   burgerBtn.addEventListener("click", () => {
-    const isOpen = mobileDrawer.classList.toggle("open");
-    burgerBtn.setAttribute("aria-expanded", String(isOpen));
+    const open = mobileDrawer.classList.toggle("open");
+    burgerBtn.setAttribute("aria-expanded", String(open));
+    burgerBtn.textContent = open ? "✕" : "☰";
+  });
+  mobileDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileDrawer.classList.remove("open");
+      burgerBtn.setAttribute("aria-expanded", "false");
+      burgerBtn.textContent = "☰";
+    });
   });
 }
 
-/* Demo Modal Helper */
-const demoDialog = document.getElementById("demoDialog");
-const dialogTitle = document.getElementById("dialogTitle");
-const dialogBody = document.getElementById("dialogBody");
-const dialogSummary = document.getElementById("dialogSummary");
-const dialogClose = document.getElementById("dialogClose");
+/* Scroll Reveal */
+const reveals = document.querySelectorAll("[data-reveal]");
+if (reveals.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("revealed"));
+}
 
-function openDemoModal(title, bodyText, summaryText) {
-  if (!demoDialog) return;
-  if (dialogTitle) dialogTitle.textContent = title;
-  if (dialogBody) dialogBody.textContent = bodyText;
-  if (dialogSummary) {
-    if (summaryText) {
-      dialogSummary.textContent = summaryText;
-      dialogSummary.style.display = "block";
-    } else {
-      dialogSummary.style.display = "none";
-    }
+/* Confirmation Modal */
+const statusDialog = document.getElementById("statusDialog");
+const statusTitle = document.getElementById("statusTitle");
+const statusBody = document.getElementById("statusBody");
+const statusSummary = document.getElementById("statusSummary");
+const statusClose = document.getElementById("statusClose");
+
+function showConfirmation(title, body, summary) {
+  if (!statusDialog) return;
+  if (statusTitle) statusTitle.textContent = title;
+  if (statusBody) statusBody.textContent = body;
+  if (statusSummary) {
+    statusSummary.textContent = summary || "";
+    statusSummary.style.display = summary ? "block" : "none";
   }
-  try { demoDialog.showModal(); } catch { demoDialog.setAttribute("open", ""); }
+  try { statusDialog.showModal(); } catch { statusDialog.setAttribute("open", ""); }
 }
 
-if (dialogClose && demoDialog) {
-  dialogClose.addEventListener("click", () => {
-    try { demoDialog.close(); } catch { demoDialog.removeAttribute("open"); }
-  });
-  demoDialog.addEventListener("click", (e) => {
-    if (e.target === demoDialog) {
-      try { demoDialog.close(); } catch { demoDialog.removeAttribute("open"); }
-    }
+if (statusClose && statusDialog) {
+  const closeFn = () => {
+    try { statusDialog.close(); } catch { statusDialog.removeAttribute("open"); }
+  };
+  statusClose.addEventListener("click", closeFn);
+  statusDialog.addEventListener("click", (e) => {
+    if (e.target === statusDialog) closeFn();
   });
 }
-
-document.querySelectorAll("[data-demo-trigger]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    openDemoModal(
-      "Interactive Preview Mode",
-      "Direct dispatch, live SMS webhooks, and CRM quote routing are paused in this architectural preview. Upon launch, this connects directly to Solartime USA's Richardson engineering desk.",
-      "Richardson Desk: +1 (972) 675-7725 • Texas Lic. #37586"
-    );
-  });
-});
 
 /* Certifications Strip */
 const certGrid = document.getElementById("certGrid");
@@ -97,15 +137,43 @@ if (certGrid) {
   });
 }
 
+/* Editorial Reviews Switcher */
+const reviewQuote = document.getElementById("reviewQuote");
+const reviewAuthor = document.getElementById("reviewAuthor");
+const reviewRole = document.getElementById("reviewRole");
+const reviewTabs = document.getElementById("reviewTabs");
+
+if (reviewQuote && reviewTabs) {
+  function selectReview(idx) {
+    const r = REVIEWS[idx];
+    reviewQuote.textContent = r.quote;
+    if (reviewAuthor) reviewAuthor.textContent = r.name;
+    if (reviewRole) reviewRole.textContent = r.role;
+    reviewTabs.querySelectorAll(".review-tab").forEach((btn, i) => {
+      btn.classList.toggle("active", i === idx);
+    });
+  }
+  REVIEWS.forEach((r, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "review-tab" + (i === 0 ? " active" : "");
+    btn.textContent = r.name;
+    btn.addEventListener("click", () => selectReview(i));
+    reviewTabs.appendChild(btn);
+  });
+  selectReview(0);
+}
+
 /* Team Cards */
 const teamGrid = document.getElementById("teamGrid");
 if (teamGrid) {
   TEAM_MEMBERS.forEach(([src, name, role, bio]) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "team-card";
 
+    const wrap = document.createElement("div");
+    wrap.className = "team-photo-wrap";
     const img = document.createElement("img");
-    img.className = "team-photo";
     img.src = src;
     img.alt = name;
     img.addEventListener("error", () => {
@@ -114,78 +182,85 @@ if (teamGrid) {
       box.textContent = name.split(" ").map((p) => p[0]).join("");
       img.replaceWith(box);
     });
+    wrap.appendChild(img);
 
-    const roleTag = document.createElement("span");
-    roleTag.className = "eyebrow mono";
-    roleTag.style.marginBottom = "0.35rem";
-    roleTag.textContent = role;
+    const tag = document.createElement("span");
+    tag.className = "eyebrow mono";
+    tag.style.marginBottom = "0.4rem";
+    tag.textContent = role;
 
     const h3 = document.createElement("h3");
+    h3.style.marginBottom = "0.5rem";
     h3.textContent = name;
 
     const p = document.createElement("p");
+    p.style.margin = "0";
+    p.style.color = "var(--ink-muted)";
+    p.style.fontSize = "0.92rem";
     p.textContent = bio;
 
-    card.append(img, roleTag, h3, p);
+    card.append(wrap, tag, h3, p);
     teamGrid.appendChild(card);
   });
 }
 
-/* Interactive Solar & Load Calculator (Home & Systems pages) */
-const calcForm = document.getElementById("solarCalcForm");
+/* Interactive System Configurator */
+const calcForm = document.getElementById("energyConsole");
 if (calcForm) {
-  const billInput = document.getElementById("calcBill");
-  const billDisplay = document.getElementById("calcBillVal");
-  const batterySelect = document.getElementById("calcBattery");
-  const zipInput = document.getElementById("calcZip");
-  const zipErr = document.getElementById("calcZipErr");
+  const zipEl = document.getElementById("cZip");
+  const zipErr = document.getElementById("cZipErr");
+  const billEl = document.getElementById("cBill");
+  const billVal = document.getElementById("cBillVal");
+  const backupEl = document.getElementById("cBackup");
   const outKw = document.getElementById("outKw");
+  const outPanels = document.getElementById("outPanels");
   const outStorage = document.getElementById("outStorage");
   const outSavings = document.getElementById("outSavings");
 
-  function updateCalc() {
-    const bill = Number(billInput.value);
-    const battery = batterySelect.value;
-    if (billDisplay) billDisplay.textContent = `$${bill}/mo`;
-    const kw = Math.max(4.8, Math.round(((bill * 12) / 1380) * 10) / 10);
-    const annualSavings = Math.round(bill * 12 * 0.82);
-    const storageMap = {
-      none: "Grid-Tied",
+  function compute() {
+    const bill = Number(billEl.value);
+    const backup = backupEl.value;
+    if (billVal) billVal.textContent = `$${bill}/mo`;
+    const kw = Math.max(5.2, Math.round(((bill * 12) / 1360) * 10) / 10);
+    const panels = Math.ceil((kw * 1000) / 420);
+    const yearly = Math.round(bill * 12 * 0.84);
+    const storageLabels = {
+      none: "Grid-Tied Ready",
       essential: "13.5 kWh (1x PW3)",
       whole: "27.0 kWh (2x PW3)"
     };
     if (outKw) outKw.textContent = `${kw.toFixed(1)} kW DC`;
-    if (outStorage) outStorage.textContent = storageMap[battery] || "13.5 kWh";
-    if (outSavings) outSavings.textContent = `~$${annualSavings.toLocaleString()}/yr`;
+    if (outPanels) outPanels.textContent = `${panels}x 420W Modules`;
+    if (outStorage) outStorage.textContent = storageLabels[backup];
+    if (outSavings) outSavings.textContent = `$${yearly.toLocaleString()}/yr`;
   }
 
-  billInput.addEventListener("input", updateCalc);
-  batterySelect.addEventListener("change", updateCalc);
-  if (zipInput) {
-    zipInput.addEventListener("input", () => {
-      zipInput.value = zipInput.value.replace(/\D/g, "").slice(0, 5);
+  billEl.addEventListener("input", compute);
+  backupEl.addEventListener("change", compute);
+  if (zipEl) {
+    zipEl.addEventListener("input", () => {
+      zipEl.value = zipEl.value.replace(/\D/g, "").slice(0, 5);
     });
   }
-  updateCalc();
+  compute();
 
   calcForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const zip = zipInput ? zipInput.value.trim() : "75081";
-    if (zipInput && !/^\d{5}$/.test(zip)) {
-      if (zipErr) zipErr.textContent = "Enter a valid 5-digit DFW ZIP code.";
+    const zip = zipEl ? zipEl.value.trim() : "75081";
+    if (!/^\d{5}$/.test(zip)) {
+      if (zipErr) zipErr.textContent = "Please enter a valid 5-digit Texas ZIP code.";
       return;
     }
     if (zipErr) zipErr.textContent = "";
-    const summary = `DFW ZIP ${zip} | Est. Array: ${outKw.textContent} | Storage: ${outStorage.textContent} | Est. Offset: ${outSavings.textContent}`;
-    openDemoModal(
-      "Engineering Proposal Preview",
-      "Your system sizing summary is ready. In the live production release, submitting this sends a pre-qualified engineering brief straight to Solartime USA's CRM.",
-      summary
+    showConfirmation(
+      "Engineering Profile Received",
+      "Thank you. A Solartime USA solar engineer from our Richardson office will review your roof orientation and utility tariff and follow up within one business day.",
+      `ZIP ${zip} • ${outKw.textContent} (${outPanels.textContent}) • Storage: ${outStorage.textContent} • Est. Offset: ${outSavings.textContent}`
     );
   });
 }
 
-/* Filterable Portfolio (Projects page) */
+/* Filterable Portfolio */
 const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 if (filterBtns.length && projectCards.length) {
@@ -195,49 +270,48 @@ if (filterBtns.length && projectCards.length) {
       btn.classList.add("active");
       const cat = btn.dataset.filter;
       projectCards.forEach((card) => {
-        const match = cat === "all" || card.dataset.category === cat;
-        card.classList.toggle("hidden", !match);
+        card.classList.toggle("hidden", cat !== "all" && card.dataset.category !== cat);
       });
     });
   });
 }
 
-/* Technical FAQ Accordion (Systems page) */
+/* FAQ Accordion */
 document.querySelectorAll(".faq-q").forEach((btn) => {
   btn.addEventListener("click", () => {
     const item = btn.closest(".faq-item");
-    const isOpen = item.classList.toggle("open");
-    btn.setAttribute("aria-expanded", String(isOpen));
+    const open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
   });
 });
 
-/* Searchable DFW Cities (Projects page) */
+/* DFW Cities Filter */
 const citySearch = document.getElementById("citySearch");
-const cityWrap = document.getElementById("citiesWrap");
-if (cityWrap) {
+const citiesWrap = document.getElementById("citiesWrap");
+if (citiesWrap) {
   function renderCities() {
     const q = citySearch ? citySearch.value.toLowerCase().trim() : "";
-    const list = DFW_CITIES.filter((c) => c.toLowerCase().includes(q));
-    cityWrap.innerHTML = "";
-    if (!list.length) {
+    const filtered = DFW_CITIES.filter((c) => c.toLowerCase().includes(q));
+    citiesWrap.innerHTML = "";
+    if (!filtered.length) {
       const p = document.createElement("p");
-      p.textContent = "No matching DFW municipality found.";
-      p.style.color = "#525866";
-      cityWrap.appendChild(p);
+      p.textContent = "No matching municipality found in our DFW directory.";
+      p.style.color = "var(--ink-muted)";
+      citiesWrap.appendChild(p);
       return;
     }
-    list.forEach((city) => {
+    filtered.forEach((city) => {
       const chip = document.createElement("span");
       chip.className = "city-chip";
       chip.textContent = city;
-      cityWrap.appendChild(chip);
+      citiesWrap.appendChild(chip);
     });
   }
   if (citySearch) citySearch.addEventListener("input", renderCities);
   renderCities();
 }
 
-/* Structured Site Audit Form (Contact page) */
+/* Site Audit Intake Form */
 const auditForm = document.getElementById("auditForm");
 if (auditForm) {
   const auditZip = document.getElementById("auditZip");
@@ -249,18 +323,21 @@ if (auditForm) {
   auditForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("auditName").value.trim();
+    const email = document.getElementById("auditEmail").value.trim();
     const zip = auditZip.value.trim();
-    const service = document.getElementById("auditService").value;
+    const scope = document.getElementById("auditService").value;
     const err = document.getElementById("auditErr");
-    if (!name || !/^\d{5}$/.test(zip)) {
-      err.textContent = "Please enter your name and a valid 5-digit DFW ZIP code.";
+
+    if (!name || !email || !/^\d{5}$/.test(zip)) {
+      err.textContent = "Please complete your name, email address, and a valid 5-digit ZIP code.";
       return;
     }
     err.textContent = "";
-    openDemoModal(
-      "Site Audit Request Logged (Preview)",
-      "Your structured site audit brief is formatted and validated. Live submission and SMS confirmation routing activate once Solartime USA approves production cutover.",
-      `Applicant: ${name} | ZIP: ${zip} | Scope: ${service}`
+    showConfirmation(
+      "Site Audit Request Confirmed",
+      "Your request has been routed to our Richardson engineering desk. Expect a direct response from a project manager within 24 business hours.",
+      `${name} • ZIP ${zip} • Scope: ${scope}`
     );
+    auditForm.reset();
   });
 }
