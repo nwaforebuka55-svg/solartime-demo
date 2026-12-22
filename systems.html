@@ -3,65 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Compare Solartime USA solar and battery system packages, financing structures, and technical FAQs for Dallas-Fort Worth." />
+  <meta name="description" content="Compare Solartime USA solar tiers, Tesla Powerwall 3 & SPAN storage specs, $0-down financing structures, and technical FAQs." />
   <title>Systems &amp; Financing | Solartime USA</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <span class="mono">Solartime USA — Architectural Concept by Proficient Push</span>
-      <span class="preview-pill mono">Interactive Preview</span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/solartime-logo.png" alt="Solartime USA" onerror="this.remove()" />
-        <span>SOLARTIME USA</span>
+      <a class="brand" href="./index.html" aria-label="Solartime USA Home">
+        <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+          <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+          <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+          <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+          <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+        </svg>
+        <span class="brand-text">SOLARTIME <span>USA</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="./index.html">Overview</a>
         <a href="./systems.html" class="active">Systems &amp; Financing</a>
-        <a href="./projects.html">Projects &amp; DFW</a>
-        <a href="./contact.html">Site Audit</a>
+        <a href="./projects.html">Portfolio &amp; DFW</a>
+        <a href="./contact.html">Engineering Desk</a>
       </nav>
-      <div class="nav-cta">
-        <span class="nav-phone mono">972-675-7725</span>
-        <a href="./contact.html" class="btn btn-primary">Request Audit</a>
+      <div class="nav-actions">
+        <a class="nav-tel mono" href="tel:+19726757725">972-675-7725</a>
+        <a class="btn btn-light" href="./contact.html">Book Site Audit</a>
         <button id="burgerBtn" class="burger" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div id="mobileDrawer" class="mobile-drawer">
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <div class="drawer-links">
       <a href="./index.html">Overview</a>
       <a href="./systems.html" class="active">Systems &amp; Financing</a>
-      <a href="./projects.html">Projects &amp; DFW</a>
-      <a href="./contact.html">Site Audit</a>
+      <a href="./projects.html">Portfolio &amp; DFW</a>
+      <a href="./contact.html">Engineering Desk</a>
     </div>
-  </header>
+    <a href="./contact.html" class="btn btn-gold" style="width:100%;">Request Site Audit →</a>
+  </div>
 
   <main>
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow mono">System Architecture</span>
-        <h1>Engineered Packages &amp; Financing Clarity</h1>
-        <p>Compare our three core North Texas solar and battery architectures, transparent financing structures, and 25-year utility cost protection.</p>
+        <h1>Engineered Tiers &amp; <span class="serif-italic">Transparent</span> Financing.</h1>
+        <p>Every system is modeled against your actual North Texas roof geometry, shading profile, and 12-month utility usage—never generic guesses.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow mono">Technical Specification Matrix</span>
-          <h2>Compare System Tiers</h2>
-          <p>Every tier includes full city/HOA permitting, utility interconnection, 24/7 app monitoring, and our 25-year hardware &amp; production backing.</p>
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow mono">Specification Matrix</span>
+          <h2>Three Core Architectures</h2>
+          <p>Compare hardware, storage resilience, and warranty protection across residential and commercial deployments.</p>
         </div>
-        <div class="table-wrap">
+
+        <div class="table-wrap" data-reveal>
           <table class="spec-table">
             <thead>
               <tr>
-                <th>Specification</th>
+                <th>Engineering Spec</th>
                 <th>Tier I — Essential Solar</th>
                 <th>Tier II — Whole-Home Backup</th>
                 <th>Tier III — Commercial Microgrid</th>
@@ -69,40 +73,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Target Profile</strong></td>
-                <td>DFW homes ($150–$280/mo bill)</td>
-                <td class="highlight-col">DFW homes seeking ERCOT outage resilience</td>
-                <td>Warehouses, offices &amp; multi-site facilities</td>
+                <td><strong>Ideal Application</strong></td>
+                <td>DFW homes ($150–$280/mo)</td>
+                <td class="featured-col"><strong>Full ERCOT outage independence</strong></td>
+                <td>Warehouses, offices &amp; industrial roofs</td>
               </tr>
               <tr>
-                <td><strong>Module Architecture</strong></td>
+                <td><strong>Solar Modules</strong></td>
                 <td>REC Alpha / Tier-1 All-Black (6–10 kW)</td>
-                <td class="highlight-col">REC Alpha Pure (10–18 kW)</td>
-                <td>High-output Commercial Bifacial (25 kW+)</td>
+                <td class="featured-col">REC Alpha Pure (10–18 kW)</td>
+                <td>Commercial High-Output Bifacial (25 kW+)</td>
               </tr>
               <tr>
                 <td><strong>Inverter &amp; Storage</strong></td>
-                <td>Enphase IQ8 Microinverters (Storage-Ready)</td>
-                <td class="highlight-col">Tesla Powerwall 3 (13.5–27 kWh) + SPAN Panel</td>
-                <td>Commercial 3-Phase String / Storage Hybrid</td>
+                <td>Enphase IQ8 Microinverters</td>
+                <td class="featured-col">Tesla Powerwall 3 (13.5–27 kWh) + SPAN</td>
+                <td>3-Phase Commercial Inverter + Storage</td>
               </tr>
               <tr>
-                <td><strong>Typical Install Window</strong></td>
-                <td>1–2 Days on-site</td>
-                <td class="highlight-col">1–3 Days on-site</td>
-                <td>Scheduled around business operations</td>
+                <td><strong>Installation Window</strong></td>
+                <td>1–2 Days</td>
+                <td class="featured-col">1–3 Days</td>
+                <td>Scheduled around facility operations</td>
               </tr>
               <tr>
-                <td><strong>Warranty &amp; Guarantee</strong></td>
-                <td>25-Year Hardware + Production Guarantee</td>
-                <td class="highlight-col">25-Year Solar + 10-Year Battery Coverage</td>
+                <td><strong>Warranty Coverage</strong></td>
+                <td>25-Yr Hardware + Production Guarantee</td>
+                <td class="featured-col">25-Yr Solar + 10-Yr Battery Coverage</td>
                 <td>Commercial Performance &amp; O&amp;M SLA</td>
               </tr>
               <tr>
-                <td><strong>Action</strong></td>
-                <td><button type="button" class="btn btn-outline-dark" data-demo-trigger>Spec Sheet</button></td>
-                <td class="highlight-col"><a href="./contact.html" class="btn btn-dark">Request Audit →</a></td>
-                <td><a href="./contact.html" class="btn btn-outline-dark">Commercial Quote</a></td>
+                <td><strong>Next Step</strong></td>
+                <td><a href="./contact.html" class="btn btn-outline-dark">Request Layout</a></td>
+                <td class="featured-col"><a href="./contact.html" class="btn btn-dark">Book Site Audit →</a></td>
+                <td><a href="./contact.html" class="btn btn-outline-dark">Commercial Desk</a></td>
               </tr>
             </tbody>
           </table>
@@ -112,54 +116,55 @@
 
     <section class="section section-white">
       <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow mono">Ownership Models</span>
-          <h2>Solar Financing Options</h2>
-          <p>Flexible paths tailored to whether you prioritize zero upfront outlay or maximum 25-year lifetime ROI.</p>
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow mono">Capital Structures</span>
+          <h2>Financing Built Around Your Horizon</h2>
+          <p>Own outright for maximum 25-year yield, finance with $0-down options, or lock in predictable monthly energy payments.</p>
         </div>
-        <div class="grid-3" style="margin-bottom:2rem;">
+
+        <div class="grid-3" style="margin-bottom:2.5rem;" data-reveal>
           <article class="card">
-            <span class="eyebrow mono">Option 01</span>
-            <h3>Solar Loan ($0 Down Available)</h3>
-            <p>Own the system from day one, lock in predictable monthly payments, and build home equity while keeping full system control.</p>
+            <span class="eyebrow mono">01 / Ownership</span>
+            <h3>Solar Loan ($0 Down)</h3>
+            <p>Own the asset from day one, build equity with fixed monthly payments, and retain full control over your roof and incentives.</p>
           </article>
           <article class="card">
-            <span class="eyebrow mono">Option 02</span>
+            <span class="eyebrow mono">02 / Maximum ROI</span>
             <h3>Cash Purchase</h3>
-            <p>Lowest total cost of ownership with zero lender fees or interest—maximizing net savings across 25+ years of Texas sunshine.</p>
+            <p>Zero lender fees or financing interest—delivering the fastest payback period and lowest cost per kilowatt-hour over 25+ years.</p>
           </article>
           <article class="card">
-            <span class="eyebrow mono">Option 03</span>
+            <span class="eyebrow mono">03 / Predictable Billing</span>
             <h3>Solar Lease</h3>
-            <p>Predictable energy billing without upfront hardware purchase. We walk you through every transfer and buyout clause upfront.</p>
+            <p>Fixed energy budgeting without upfront hardware capital. We review every transfer and buyout clause transparently before you sign.</p>
           </article>
         </div>
 
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <div class="card" data-reveal>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
             <div>
-              <h3 style="margin-bottom:0.2rem;">25-Year Cumulative Energy Cost Trajectory</h3>
-              <p style="font-size:0.84rem;">Illustrative comparison of escalating DFW utility rates vs. fixed solar ownership.</p>
+              <span class="eyebrow mono" style="margin-bottom:0.35rem;">25-Year Financial Model</span>
+              <h3>Escalating Utility Spend vs. Fixed Solar Ownership</h3>
             </div>
-            <div style="display:flex;gap:1rem;font-size:0.8rem;">
-              <span><strong style="color:#0e1014;">■</strong> Escalating Utility</span>
-              <span><strong style="color:#c69c6d;">■</strong> Solartime Solar</span>
+            <div class="mono" style="display:flex;gap:1.25rem;color:var(--ink-muted);">
+              <span><strong style="color:var(--obsidian);">■</strong> Traditional Utility</span>
+              <span><strong style="color:var(--gold);">■</strong> Solartime Solar</span>
             </div>
           </div>
-          <svg viewBox="0 0 640 190" role="img" aria-label="25-year utility vs solar cost comparison" style="width:100%;height:auto;">
-            <line x1="40" y1="158" x2="610" y2="158" stroke="#d1d5db" stroke-width="1.5" />
-            <rect x="85" y="128" width="44" height="30" fill="#181b23" rx="3" />
-            <rect x="135" y="142" width="44" height="16" fill="#c69c6d" rx="3" />
-            <rect x="220" y="96" width="44" height="62" fill="#181b23" rx="3" />
-            <rect x="270" y="136" width="44" height="22" fill="#c69c6d" rx="3" />
-            <rect x="355" y="62" width="44" height="96" fill="#181b23" rx="3" />
-            <rect x="405" y="132" width="44" height="26" fill="#c69c6d" rx="3" />
-            <rect x="490" y="24" width="44" height="134" fill="#181b23" rx="3" />
-            <rect x="540" y="128" width="44" height="30" fill="#c69c6d" rx="3" />
-            <text x="132" y="178" font-size="11" fill="#525866" text-anchor="middle">Year 5</text>
-            <text x="267" y="178" font-size="11" fill="#525866" text-anchor="middle">Year 10</text>
-            <text x="402" y="178" font-size="11" fill="#525866" text-anchor="middle">Year 15</text>
-            <text x="537" y="178" font-size="11" fill="#525866" text-anchor="middle">Year 25</text>
+          <svg viewBox="0 0 680 200" role="img" aria-label="25-year utility vs solar cost trajectory" style="width:100%;height:auto;">
+            <line x1="36" y1="166" x2="644" y2="166" stroke="#d5d8df" stroke-width="1.5" />
+            <rect x="85" y="132" width="46" height="34" fill="#0e1015" />
+            <rect x="137" y="148" width="46" height="18" fill="#c9a96e" />
+            <rect x="230" y="98" width="46" height="68" fill="#0e1015" />
+            <rect x="282" y="142" width="46" height="24" fill="#c9a96e" />
+            <rect x="375" y="62" width="46" height="104" fill="#0e1015" />
+            <rect x="427" y="138" width="46" height="28" fill="#c9a96e" />
+            <rect x="520" y="22" width="46" height="144" fill="#0e1015" />
+            <rect x="572" y="134" width="46" height="32" fill="#c9a96e" />
+            <text x="134" y="188" font-size="11" fill="#5a606e" text-anchor="middle">YEAR 5</text>
+            <text x="279" y="188" font-size="11" fill="#5a606e" text-anchor="middle">YEAR 10</text>
+            <text x="424" y="188" font-size="11" fill="#5a606e" text-anchor="middle">YEAR 15</text>
+            <text x="569" y="188" font-size="11" fill="#5a606e" text-anchor="middle">YEAR 25</text>
           </svg>
         </div>
       </div>
@@ -167,38 +172,38 @@
 
     <section class="section">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <span class="eyebrow mono">Technical FAQ</span>
-          <h2>Engineering &amp; Permitting Questions</h2>
+          <h2>Engineering &amp; Permitting Clarity</h2>
         </div>
-        <div class="faq-list">
+        <div class="faq-list" data-reveal>
           <div class="faq-item open">
             <button class="faq-q" type="button" aria-expanded="true">
-              <span>Do you handle HOA approvals, city permits, and utility interconnection?</span>
+              <span>Do you manage HOA approvals, city permits, and utility interconnection?</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">Yes. Our Richardson engineering desk manages all structural stamps, HOA packets, municipal permits across DFW, and utility PTO (Permission to Operate).</div>
+            <div class="faq-a">Yes. Our Richardson engineering team handles structural engineering stamps, HOA architectural packets, municipal permits across all 59 DFW cities, and final utility Permission to Operate (PTO).</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
-              <span>How long does the actual rooftop installation take?</span>
+              <span>How long does the physical installation take?</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">Once permits clear, most residential solar and battery installations are completed in 1 to 3 days by our in-house licensed crews.</div>
+            <div class="faq-a">Once permits approve, most residential solar and battery installations are completed in 1 to 3 days by our own licensed crews—with zero unannounced subcontractors.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
-              <span>Can you service or repair a system installed by a company that went out of business?</span>
+              <span>Can you repair or upgrade a solar system from a company that closed?</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">Yes. We regularly rescue orphan solar systems across Dallas–Fort Worth—handling inverter diagnostics, replacements, monitoring restoration, and warranty coordination.</div>
+            <div class="faq-a">Yes. Our service division specializes in orphan system rescue—handling inverter replacements, monitoring restoration, warranty claims, and battery add-ons for existing DFW arrays.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
-              <span>What happens if I need a new roof after hail damage?</span>
+              <span>How does roof Detach &amp; Reset work after Texas hail damage?</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">Our Detach &amp; Reset division coordinates directly with your roofing contractor and provides same-day insurance-ready quotes to remove, protect, and reinstall your array.</div>
+            <div class="faq-a">We provide same-day insurance-aligned quotes and coordinate schedules directly with your roofing contractor so your panels are safely removed, inspected, and reinstalled immediately after roof completion.</div>
           </div>
         </div>
       </div>
@@ -209,52 +214,53 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SOLARTIME USA</h4>
-          <p>1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
-          <p>Mon–Fri: 08:00 AM – 05:00 PM<br />TX Electrical Contractor Lic. #37586</p>
+          <a class="brand" href="./index.html" style="margin-bottom:1.1rem;">
+            <svg class="brand-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+              <path d="M4 27C11 19 37 19 44 27" stroke="#c9a96e" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="8" y="13" width="6" height="8" rx="1" transform="rotate(-18 8 13)" fill="#ffffff"/>
+              <rect x="17" y="7" width="6.5" height="9.5" rx="1" transform="rotate(-6 17 7)" fill="#ffffff"/>
+              <rect x="27" y="7" width="6.5" height="9.5" rx="1" transform="rotate(8 27 7)" fill="#ffffff"/>
+              <rect x="36" y="13" width="6" height="8" rx="1" transform="rotate(20 36 13)" fill="#c9a96e"/>
+            </svg>
+            <span class="brand-text">SOLARTIME <span>USA</span></span>
+          </a>
+          <p style="margin:0 0 0.6rem;">1758 Firman Dr. STE 100<br />Richardson, TX 75081</p>
+          <p style="margin:0;">Mon–Fri: 8:00 AM – 5:00 PM<br />TX Electrical Contractor Lic. #37586</p>
         </div>
         <div>
-          <h4>Navigation</h4>
+          <h4 class="mono">Architecture</h4>
           <ul>
             <li><a href="./index.html">Overview</a></li>
             <li><a href="./systems.html">Systems &amp; Financing</a></li>
-            <li><a href="./projects.html">DFW Projects &amp; Areas</a></li>
-            <li><a href="./contact.html">Request Site Audit</a></li>
+            <li><a href="./projects.html">DFW Portfolio &amp; Cities</a></li>
+            <li><a href="./contact.html">Engineering Desk</a></li>
           </ul>
         </div>
         <div>
-          <h4>Direct Desk</h4>
+          <h4 class="mono">Direct Desk</h4>
           <ul>
-            <li>+1 (972) 675-7725</li>
-            <li>info@solartimeusa.com</li>
-            <li>Exclusive Military &amp; First Responder Discount</li>
-            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Official Solar Blog →</a></li>
+            <li><a href="tel:+19726757725">+1 (972) 675-7725</a></li>
+            <li><a href="mailto:info@solartimeusa.com">info@solartimeusa.com</a></li>
+            <li>Military &amp; First Responder Discount</li>
+            <li><a href="https://www.solartime.us/blog" target="_blank" rel="noopener noreferrer">Solar Insights Blog →</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h4 class="mono">Channels</h4>
           <ul>
+            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
             <li><a href="https://www.linkedin.com/company/solartimeusa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/solartime.usa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://web.facebook.com/solartimeusa/?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="https://www.youtube.com/@solartimeusa" target="_blank" rel="noopener noreferrer">YouTube (@solartimeusa)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Solartime USA. All rights reserved.</span>
-        <span class="mono">Architectural Demo by Proficient Push</span>
+        <span class="mono">Dallas–Fort Worth, Texas</span>
       </div>
     </div>
   </footer>
-
-  <dialog id="demoDialog" class="demo-dialog">
-    <span class="eyebrow mono">Preview Mode</span>
-    <h3 id="dialogTitle" style="margin-bottom:0.5rem;">Interactive Preview</h3>
-    <p id="dialogBody" style="margin:0;color:#9ca3af;font-size:0.9rem;"></p>
-    <div id="dialogSummary" class="dialog-summary"></div>
-    <button id="dialogClose" class="btn btn-primary" type="button">Return to Preview</button>
-  </dialog>
 
   <script src="./app.js"></script>
 </body>
